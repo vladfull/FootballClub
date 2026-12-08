@@ -2,8 +2,6 @@
 # НЕ ЗАПУСКАЛОСЯ: потрібні репозиторій GitHub, підписка Azure і налаштування з infra/azure/README.md.
 name: deploy
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 concurrency: { group: deploy, cancel-in-progress: false }
 permissions: { contents: read, packages: write, id-token: write }
@@ -30,7 +28,7 @@ jobs:
         with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
       - uses: docker/build-push-action@v6
         with:
-          context: app
+          context: .
           file: ${{ matrix.dockerfile }}
           push: true
           tags: ${{ steps.repo.outputs.prefix }}/${{ matrix.name }}:${{ github.sha }}
