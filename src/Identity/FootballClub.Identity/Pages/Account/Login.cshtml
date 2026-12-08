@@ -1,0 +1,12 @@
+@page
+@model FootballClub.Identity.Pages.Account.LoginModel
+<h2>Вхід</h2>
+@if (Model.Error is not null) { <p class="err">@Model.Error</p> }
+else if (Model.Expired) { <p class="err">@Model.ExpiredMessage</p> }
+<form method="post">
+  <input name="Input.Login" placeholder="Логін (email)" autocomplete="username" />
+  <input name="Input.Password" type="password" placeholder="Пароль" autocomplete="current-password" />
+  <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl" />
+  <button type="submit">Увійти</button>
+</form>
+<p><a href="/Account/Register?ReturnUrl=@Uri.EscapeDataString(Model.ReturnUrl ?? "")">Реєстрація вболівальника</a></p>

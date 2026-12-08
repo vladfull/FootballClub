@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Не створювати непідписані .exe (apphost): їх блокують SmartScreen/Smart App Control; запуск через dotnet *.dll -->
+    <UseAppHost>false</UseAppHost>
+    <!-- Правило проєкту: усі публічні типи й члени мають XML-документацію українською (CS1591 = помилка) -->
+  </PropertyGroup>
+</Project>

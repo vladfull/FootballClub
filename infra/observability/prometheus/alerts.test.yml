@@ -1,0 +1,28 @@
+rule_files: [alerts.yml]
+evaluation_interval: 10s
+tests:
+  - interval: 10s
+    input_series:
+      - { series: 'up{job="ticketing",instance="ticketing:8080"}', values: '0x20' }
+      - { series: 'outbox_pending{job="core",instance="core:8080"}', values: '1500x20' }
+      - { series: 'payments_total{result="success"}', values: '0+9x40' }
+      - { series: 'payments_total{result="failed"}', values: '0+1x40' }
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: ServiceDown
+        exp_alerts:
+          - exp_labels: { severity: critical, job: ticketing, instance: "ticketing:8080" }
+            exp_annotations: { summary: "Сервіс ticketing (ticketing:8080) недоступний понад 1 хв" }
+      - eval_time: 30s
+        alertname: ServiceDown
+        exp_alerts: []
+      - eval_time: 2m
+        alertname: OutboxBacklog
+        exp_alerts:
+          - exp_labels: { severity: warning, job: core, instance: "core:8080" }
+            exp_annotations: { summary: "Неопублікованих подій у core понад 1000" }
+      - eval_time: 6m
+        alertname: PaymentErrorRate
+        exp_alerts:
+          - exp_labels: { severity: critical }
+            exp_annotations: { summary: "Помилки оплати понад 5 % за 5 хв" }

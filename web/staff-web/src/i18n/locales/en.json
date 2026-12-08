@@ -1,0 +1,976 @@
+{
+  "app": {
+    "title": "Staff portal"
+  },
+  "fanNotice": {
+    "title": "This portal is for club staff",
+    "text": "Matches, tickets and membership for supporters are on the fan portal. To use another account, press “Sign out”.",
+    "link": "Go to the fan portal"
+  },
+  "auth": {
+    "login": "Sign in",
+    "logout": "Sign out",
+    "loginPrompt": "Sign in to continue",
+    "signingIn": "Signing in…",
+    "error": "Sign-in error",
+    "signingOut": "Signing out…"
+  },
+  "common": {
+    "loading": "Loading…",
+    "language": "Language",
+    "offline": "No connection",
+    "forbidden": "No access to this section",
+    "all": "All",
+    "search": "Search",
+    "save": "Save",
+    "confirm": "Confirm",
+    "edit": "Edit",
+    "empty": "No data",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "{{page}} of {{pages}}",
+    "remove": "Remove"
+  },
+  "nav": {
+    "home": "Home",
+    "team": "Team",
+    "matches": "Matches",
+    "training": "Training",
+    "medical": "Medical",
+    "scouting": "Scouting",
+    "contracts": "Contracts & transfers",
+    "tickets": "Tickets",
+    "analytics": "Analytics",
+    "admin": "Administration",
+    "finance": "Finance"
+  },
+  "home": {
+    "welcome": "Welcome, {{name}}",
+    "roles": "Roles",
+    "stub": "This section will be implemented in later stages.",
+    "noRoles": "none (contact an administrator)"
+  },
+  "roles": {
+    "Admin": "Administrator",
+    "Coach": "Coaching staff",
+    "Medical": "Medical",
+    "SportsScience": "Sports science",
+    "Scout": "Scout",
+    "SportingDirector": "Sporting director",
+    "Legal": "Legal / transfers",
+    "HR": "HR",
+    "TicketManager": "Tickets & membership",
+    "Marketing": "Marketing",
+    "Finance": "Finance",
+    "Executive": "Executive",
+    "Player": "Player",
+    "Fan": "Fan"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No new notifications.",
+    "markRead": "Mark as read"
+  },
+  "notification": {
+    "player_registered": "New player in your team: {{name}}",
+    "initial_examination_task": "Task: initial examination of {{name}}",
+    "long_absence": "{{name}}: long absence, expected back {{expectedReturnDate}}",
+    "reminder": {
+      "contract_expiry": "Contract expiring: {{subject}} — {{daysLeft}} day(s) left (until {{dueDate}})",
+      "transfer_deadline": "Transfer window “{{subject}}” closes in {{daysLeft}} day(s)",
+      "registration_deadline": "Registration deadline of window “{{subject}}” in {{daysLeft}} day(s)",
+      "checkup": "Check-up reminder: {{subject}}"
+    }
+  },
+  "errors": {
+    "unknown": "Something went wrong. Please try again.",
+    "common": {
+      "concurrency_conflict": "The record was changed by someone else. Refresh the page and retry.",
+      "version_required": "The record version is missing."
+    },
+    "identity": {
+      "email_invalid": "Invalid email.",
+      "email_taken": "A user with this email already exists.",
+      "last_admin": "You cannot remove the rights of, or deactivate, the last administrator.",
+      "password_invalid": "The password does not meet the requirements (at least 12 characters).",
+      "role_unknown": "Unknown role.",
+      "self_deactivate": "You cannot deactivate your own account.",
+      "user_not_found": "User not found."
+    },
+    "scouting": {
+      "candidate_not_found": "Candidate not found.",
+      "not_owner": "You can only edit your own records.",
+      "report_not_found": "Report not found.",
+      "shortlist_not_found": "Shortlist not found.",
+      "candidate": {
+        "birth_invalid": "Invalid birth date.",
+        "converted": "The candidate has already become a player.",
+        "name_required": "Enter first and last name.",
+        "nationality_required": "Enter at least one nationality.",
+        "not_deletable": "A candidate with reports or already converted cannot be deleted."
+      },
+      "compare": {
+        "count_invalid": "Pick 2 to 4 candidates to compare.",
+        "not_in_shortlist": "The candidate is not in the shortlist."
+      },
+      "report": {
+        "client_id_required": "clientGeneratedId is missing.",
+        "criterion_unknown": "Unknown rating criterion.",
+        "match_required": "Enter the match.",
+        "rating_range": "Ratings must be between 1 and 10.",
+        "video_invalid": "Invalid video link."
+      },
+      "shortlist": {
+        "candidate_unknown": "Unknown candidate in the shortlist.",
+        "fields_required": "Fill in title, position and season."
+      }
+    },
+    "team": {
+      "team_not_found": "Team not found.",
+      "team": {
+        "name_required": "Enter the team name."
+      },
+      "staff": {
+        "department_invalid": "Invalid department.",
+        "name_required": "Enter first and last name."
+      },
+      "match": {
+        "fields_required": "Fill in competition, opponent and time.",
+        "invalid_transition": "This action is not possible in the current match status.",
+        "not_found": "Match not found.",
+        "reason_required": "Enter a reason.",
+        "result_required": "Enter the result (e.g. 2:1)."
+      },
+      "player": {
+        "archived": "The player is archived and cannot be edited.",
+        "birth_date_invalid": "Invalid date of birth.",
+        "duplicate": "A player with these details already exists.",
+        "duplicate_candidate": "A candidate with these details exists.",
+        "field_forbidden": "You are not allowed to change this field.",
+        "foot_invalid": "Invalid preferred foot.",
+        "guardian_required": "A guardian contact is required for a minor.",
+        "height_invalid": "Height must be 100–230 cm.",
+        "invalid_transition": "This status transition is not allowed.",
+        "name_en_required": "Enter first and last name in Latin letters.",
+        "name_required": "Enter first and last name.",
+        "nationality_required": "Enter at least one nationality.",
+        "not_found": "Player not found.",
+        "shirt_number_invalid": "Shirt number must be 1–99.",
+        "shirt_number_taken": "This shirt number is already taken in the team.",
+        "weight_invalid": "Weight must be 30–150 kg."
+      },
+      "squad": {
+        "match_closed": "The squad for this match can no longer be changed.",
+        "duplicate_player": "A player is listed twice.",
+        "too_many_players": "Too many players (starters ≤ 11, total ≤ 23).",
+        "player_invalid": "Player not found or unavailable.",
+        "player_out_of_scope": "The player is not in your teams.",
+        "player_not_cleared": "A player who is not cleared (or on individual training) cannot be added to the squad.",
+        "empty": "The squad is empty."
+      }
+    },
+    "medical": {
+      "invalid_transition": "This clearance transition is not allowed.",
+      "player_not_found": "Player not found.",
+      "player_out_of_scope": "The player is not in your teams.",
+      "diagnosis_required": "Enter a diagnosis.",
+      "notes_required": "Enter clinical notes.",
+      "void_reason_required": "Enter a reason for voiding.",
+      "record_already_voided": "The record is already voided.",
+      "record_not_found": "Record not found.",
+      "case_not_found": "Case not found.",
+      "case_closed": "A closed case cannot be edited.",
+      "case_already_closed": "The case is already closed.",
+      "case_blocks_clearance": "The case limits the player's clearance: return the status to Cleared first.",
+      "case_mismatch": "No open case found for this player.",
+      "reason_public_required": "Enter a reason without diagnosis.",
+      "aggregate_only": "Only aggregated data is available.",
+      "team_required": "Pick a team.",
+      "kind_required": "Enter the check-up kind.",
+      "checkup_not_found": "Check-up not found.",
+      "reason": {
+        "not_allowed": "This transition is not defined.",
+        "open_case_required": "An open medical case is required for Not cleared.",
+        "restrictions_required": "Enter the restrictions.",
+        "approval_required": "Approval by the fitness coach is required.",
+        "severity_not_mild": "Going straight back to Cleared is only possible for a Mild case."
+      }
+    },
+    "training": {
+      "team_out_of_scope": "The team is not one of yours.",
+      "session": {
+        "not_found": "Session not found.",
+        "cannot_cancel": "Only a planned session can be cancelled, before it starts.",
+        "cannot_complete": "Only a planned session that has already started can be marked as done.",
+        "not_editable": "Only a planned session that has not started can be changed.",
+        "not_deletable": "A played session cannot be deleted.",
+        "duration_invalid": "Duration must be 1–300 min.",
+        "type_invalid": "Enter the session type.",
+        "reason_required": "Enter the cancellation reason."
+      },
+      "exercise": {
+        "not_found": "Exercise not found.",
+        "name_invalid": "Enter the exercise name.",
+        "duration_invalid": "Exercise duration must be 1–300 min.",
+        "intensity_invalid": "Intensity must be 1–10."
+      },
+      "participant": {
+        "invalid": "All participants must be players of the session's team."
+      },
+      "microcycle": {
+        "not_found": "Microcycle not found.",
+        "period_invalid": "Invalid microcycle period.",
+        "has_played_sessions": "The microcycle has played sessions.",
+        "mismatch": "Microcycle of this team not found."
+      },
+      "copy_week": {
+        "same_week": "The target week must differ from the source week.",
+        "empty": "The source week has no sessions to copy."
+      },
+      "load": {
+        "period_invalid": "Invalid period."
+      },
+      "import": {
+        "not_found": "Import batch not found.",
+        "not_yours": "The report is available only to its author."
+      },
+      "settings": {
+        "thresholds_invalid": "Required: 0 < low threshold < high threshold ≤ 5."
+      }
+    },
+    "import": {
+      "file_required": "Attach a non-empty CSV file.",
+      "file_too_large": "The file is larger than 5 MB.",
+      "encoding_invalid": "The file must be UTF-8.",
+      "file_empty": "The file is empty.",
+      "header_invalid": "Required columns are missing in the header.",
+      "too_many_rows": "Too many rows (max 50,000).",
+      "source_invalid": "Invalid import source.",
+      "period_invalid": "Invalid period (max 93 days).",
+      "body_invalid": "Invalid request."
+    },
+    "contracts": {
+      "currency_invalid": "Currency must be a three-letter ISO 4217 code.",
+      "dates_invalid": "The end date must be after the start date.",
+      "immutable": "A finished contract cannot be changed.",
+      "invalid_transition": "This action is not possible for the current contract status.",
+      "not_found": "Contract not found.",
+      "party_not_found": "Player not found.",
+      "salary_invalid": "Salary cannot be negative.",
+      "within_days_invalid": "The period must be 1 to 3650 days.",
+      "document": {
+        "file_required": "A file is required.",
+        "multipart_required": "A multipart file upload is required.",
+        "no_user": "Unknown user.",
+        "not_found": "Document version not found.",
+        "too_large": "The file is larger than 20 MB."
+      }
+    },
+    "transfers": {
+      "counterparty_required": "Enter the counterparty club.",
+      "fee_invalid": "Fee cannot be negative.",
+      "guardian_required": "The candidate is a minor: first create the player with a guardian contact.",
+      "kind_invalid": "The transfer kind does not match its direction.",
+      "missing_documents": "Mandatory documents for this stage are missing.",
+      "not_found": "Transfer not found.",
+      "player_not_found": "Player not found.",
+      "player_required": "An outgoing transfer needs a player.",
+      "registration_failed": "Could not register the player.",
+      "subject_ambiguous": "Provide either a player or a candidate, not both.",
+      "subject_required": "Provide a player or a candidate.",
+      "team_required": "Pick a team to create the player.",
+      "terminal": "The transfer is finished; the action is not possible.",
+      "window": {
+        "dates_invalid": "The window must close after it opens.",
+        "deadline_invalid": "The registration deadline cannot be before the window closes.",
+        "name_required": "Enter the window name.",
+        "not_found": "Window not found."
+      },
+      "document": {
+        "file_required": "A file is required.",
+        "multipart_required": "A multipart file upload is required.",
+        "no_user": "Unknown user.",
+        "not_found": "Document not found.",
+        "too_large": "The file is larger than 20 MB.",
+        "type_required": "Enter the document type."
+      }
+    }
+  },
+  "player": {
+    "add": "Add player",
+    "team": "Team",
+    "statusLabel": "Status",
+    "name": "Player",
+    "nameEn": "Name in Latin letters",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "firstNameEn": "First name (Latin)",
+    "lastNameEn": "Last name (Latin)",
+    "birthDate": "Date of birth",
+    "minor": "minor",
+    "nationalities": "Nationalities",
+    "nationalitiesHint": "Country codes separated by commas, e.g. UA, PL",
+    "positions": "Position",
+    "preferredFoot": "Preferred foot",
+    "height": "Height",
+    "weight": "Weight",
+    "cm": "cm",
+    "kg": "kg",
+    "shirtNumber": "Shirt number",
+    "passport": "Passport number",
+    "guardian": "Guardian contact",
+    "guardianHint": "Required for players under 18",
+    "searchHint": "Last name",
+    "emptyHint": "No players found. Change the filters or add a player.",
+    "openExisting": "Open the existing profile",
+    "candidateFound": "The scouting database has a candidate with these details. Create the player from the candidate to avoid a duplicate.",
+    "createFromCandidate": "Create from candidate",
+    "candidateNoRights": "Only Legal and Sporting director can create a player from a candidate.",
+    "status": {
+      "PendingRegistration": "Pending registration",
+      "Active": "Active",
+      "OnLoan": "On loan",
+      "Archived": "Archived",
+      "Anonymized": "Anonymized"
+    },
+    "foot": {
+      "Left": "Left",
+      "Right": "Right",
+      "Both": "Both"
+    },
+    "tabs": {
+      "general": "General",
+      "history": "History",
+      "clearance": "Clearance",
+      "load": "Load"
+    },
+    "actions": {
+      "activate": "Register (activate)",
+      "loan": "Send on loan",
+      "returnFromLoan": "Return from loan",
+      "archive": "Archive",
+      "archiveConfirm": "Archive the player? Physical deletion is not possible."
+    }
+  },
+  "audit": {
+    "at": "Time",
+    "entity": "Entity",
+    "action": "Action",
+    "author": "Author",
+    "changes": "Changes",
+    "reason": "Reason",
+    "system": "system",
+    "from": "From",
+    "to": "To",
+    "resourceType": "Resource type",
+    "emptyHint": "No log entries yet.",
+    "emptyAccessHint": "No access to sensitive data has been recorded yet.",
+    "actions": {
+      "Created": "Created",
+      "Updated": "Updated",
+      "StatusChanged": "Status changed",
+      "Archived": "Archived",
+      "RolesChanged": "Roles changed",
+      "TeamsChanged": "Teams changed",
+      "Deactivated": "Deactivated",
+      "Activated": "Activated",
+      "Unlocked": "Unlocked"
+    }
+  },
+  "match": {
+    "add": "Add match",
+    "kickoff": "Kick-off",
+    "opponent": "Opponent",
+    "competition": "Competition",
+    "venueLabel": "Venue",
+    "result": "Result",
+    "newKickoff": "New date",
+    "emptyHint": "No matches. Add the first match.",
+    "view": {
+      "list": "List",
+      "calendar": "Calendar"
+    },
+    "weekdays": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "status": {
+      "Scheduled": "Scheduled",
+      "Suspended": "Suspended",
+      "Postponed": "Postponed",
+      "Played": "Played",
+      "Cancelled": "Cancelled"
+    },
+    "venue": {
+      "Home": "Home",
+      "Away": "Away",
+      "Neutral": "Neutral"
+    },
+    "actions": {
+      "postpone": "Postpone",
+      "suspend": "Suspend",
+      "resume": "Resume",
+      "cancel": "Cancel",
+      "result": "Result"
+    }
+  },
+  "admin": {
+    "tabs": {
+      "users": "Users",
+      "audit": "Change log",
+      "access": "Access log",
+      "logins": "Sign-ins",
+      "privacy": "Personal data"
+    },
+    "users": {
+      "add": "Create user",
+      "role": "Role",
+      "roles": "Roles",
+      "teams": "Teams",
+      "state": "State",
+      "active": "Active",
+      "inactive": "Deactivated",
+      "locked": "Locked",
+      "noRoles": "no roles",
+      "password": "Initial password",
+      "passwordHint": "At least 12 characters",
+      "mfaNote": "TOTP is mandatory for the selected roles: a token is issued once the second factor is set up.",
+      "saveRoles": "Save roles",
+      "saveTeams": "Save teams",
+      "deactivate": "Deactivate",
+      "activate": "Activate",
+      "unlock": "Unlock",
+      "history": "Account change history"
+    },
+    "logins": {
+      "login": "Login",
+      "result": "Result",
+      "ok": "Success",
+      "fail": "Failed",
+      "changes": "Account changes"
+    },
+    "loginsEmpty": "No sign-ins recorded yet. Change the filters or check back later.",
+    "usersEmpty": "No users found. Create one with the “Create user” button."
+  },
+  "clearance": {
+    "title": "Clearance for training and matches",
+    "statusLabel": "Clearance status",
+    "status": {
+      "Cleared": "Cleared",
+      "LimitedClearance": "Limited",
+      "IndividualTraining": "Individual training",
+      "NotCleared": "Not cleared"
+    },
+    "reason": "Reason (no diagnosis)",
+    "reasonHint": "Visible to coaches and the director — do not enter a diagnosis.",
+    "restrictions": "Restrictions",
+    "newStatus": "New status",
+    "approvedBy": "Approved by (fitness coach)",
+    "case": "Medical case",
+    "latestCase": "Latest open",
+    "apply": "Change clearance",
+    "changedAt": "Changed"
+  },
+  "medical": {
+    "activeCases": "Active medical cases",
+    "noCases": "No active cases.",
+    "player": "Player",
+    "bodyArea": "Body area",
+    "severityLabel": "Severity",
+    "severity": {
+      "Mild": "Mild",
+      "Moderate": "Moderate",
+      "Severe": "Severe"
+    },
+    "expectedReturn": "Expected return",
+    "opened": "Opened",
+    "closed": "Closed",
+    "todayCheckups": "Today's check-ups",
+    "noCheckups": "No check-ups today.",
+    "done": "Done",
+    "markDone": "Mark as done",
+    "teamClearance": "Team clearance",
+    "records": "Medical records",
+    "recordType": "Record type",
+    "recordTypes": {
+      "Examination": "Examination",
+      "Imaging": "Imaging",
+      "Treatment": "Treatment",
+      "Rehab": "Rehab",
+      "Note": "Note"
+    },
+    "notes": "Clinical notes",
+    "addRecord": "Add record",
+    "noRecords": "No records yet.",
+    "voided": "Voided",
+    "voidReason": "Reason for voiding",
+    "void": "Void",
+    "caseStatus": {
+      "Open": "Open",
+      "Closed": "Closed"
+    },
+    "diagnosis": "Diagnosis",
+    "caseTypeLabel": "Case type",
+    "caseType": {
+      "Injury": "Injury",
+      "Illness": "Illness",
+      "Other": "Other"
+    },
+    "mechanism": "Mechanism",
+    "openPlayer": "Player medical profile",
+    "closeConfirm": "Close the case?",
+    "closeCase": "Close case",
+    "cases": "Cases",
+    "newCase": "New case",
+    "card": "Medical card",
+    "bloodType": "Blood type",
+    "allergies": "Allergies",
+    "chronic": "Chronic conditions",
+    "checkups": "Scheduled check-ups",
+    "dueAt": "When",
+    "kind": "Check-up kind",
+    "schedule": "Schedule",
+    "planned": "Planned",
+    "noClearance": "No players to assess. Make sure a team is assigned to you."
+  },
+  "squad": {
+    "open": "Squad",
+    "title": "Match squad",
+    "status": {
+      "Draft": "Draft",
+      "Submitted": "Submitted",
+      "NeedsReview": "Needs review"
+    },
+    "needsReview": "A squad player's clearance changed — please review the squad.",
+    "composition": "Squad",
+    "starters": "starters {{n}}/{{max}}",
+    "empty": "Nobody added yet.",
+    "role": "Role",
+    "role_Starter": "Starter",
+    "role_Substitute": "Substitute",
+    "remove": "Remove",
+    "save": "Save squad",
+    "submit": "Submit squad",
+    "available": "Available players",
+    "add": "Add",
+    "blocked": "Player is not cleared"
+  },
+  "training": {
+    "tabs": {
+      "week": "Week",
+      "load": "Load",
+      "import": "Import"
+    },
+    "min": "min",
+    "status": {
+      "Planned": "Planned",
+      "Done": "Done",
+      "Cancelled": "Cancelled"
+    },
+    "newSession": "New session",
+    "startsAt": "Starts at",
+    "duration": "Duration, min",
+    "type": "Type",
+    "create": "Create",
+    "copyWeek": "Copy week",
+    "copyTo": "Start of the new week (Monday)",
+    "copy": "Copy",
+    "plannedLoad": "Planned load",
+    "cancelReason": "Cancellation reason",
+    "warningsTitle": "Attention: players with limited clearance are included",
+    "returnDate": "return",
+    "exercises": "Exercises",
+    "noExercises": "No exercises yet",
+    "exerciseName": "Exercise name",
+    "intensity": "Intensity (1–10)",
+    "addExercise": "Add exercise",
+    "participants": "Participants",
+    "part_Full": "Full",
+    "part_Modified": "Modified",
+    "part_Individual": "Individual",
+    "part_Absent": "Absent",
+    "actions": "Actions",
+    "cancel": "Cancel session",
+    "complete": "Mark as done",
+    "copyAt": "New start",
+    "copySession": "Copy session",
+    "copied": "Session copied"
+  },
+  "load": {
+    "player": "Player",
+    "clearance": "Clearance",
+    "acute": "Load 7 d",
+    "minutes7d": "Minutes 7 d",
+    "chronic": "Chronic (28 d)",
+    "flag": "Flag",
+    "flag_High": "Overload",
+    "flag_Low": "Underload",
+    "flag_Normal": "Normal",
+    "insufficient": "not enough data",
+    "overload": "Overload risk",
+    "teamChart": "Team load",
+    "chartLabel": "Total session load per day, {{from}} — {{to}}",
+    "readiness": "Load and squad readiness",
+    "thresholds": "ACWR thresholds: overload > {{high}}, underload < {{low}}",
+    "empty": "No load data yet — import a file in the Import tab.",
+    "noData": "No load data"
+  },
+  "import": {
+    "csvTitle": "CSV import",
+    "csvHint": "Columns: player_external_id;date;session_type;duration_min;total_distance_m;hsr_distance_m;sprint_count;accelerations;player_load;rpe. Delimiter ';' or ',', UTF-8, first row is the header.",
+    "file": "CSV file",
+    "upload": "Upload",
+    "apiTitle": "From provider API",
+    "from": "From",
+    "to": "To",
+    "fetch": "Fetch from API",
+    "report": "Import report",
+    "total": "total",
+    "ok": "ok",
+    "failed": "failed",
+    "row": "Row",
+    "code": "Code",
+    "message": "Message",
+    "history": "Recent imports",
+    "noHistory": "No imports yet",
+    "source_Csv": "CSV",
+    "source_Api": "API",
+    "source_Manual": "Manual"
+  },
+  "offline": {
+    "pending": "Reports waiting to sync: {{count}}",
+    "hint": "Only scout reports work offline; other sections need a connection.",
+    "empty": "The queue is empty.",
+    "state": "State",
+    "status": {
+      "pending": "Pending",
+      "synced": "Synced",
+      "failed": "Failed"
+    }
+  },
+  "scouting": {
+    "tabs": {
+      "candidates": "Candidates",
+      "shortlists": "Shortlists",
+      "queue": "My reports"
+    },
+    "newReport": "New report",
+    "saveReport": "Save report",
+    "addCandidate": "Add candidate",
+    "noCandidates": "No candidates yet.",
+    "name": "Last and first name",
+    "position": "Position",
+    "club": "Club",
+    "reports": "Reports",
+    "avg": "Average rating",
+    "agent": "Agent contact",
+    "converted": "Player",
+    "candidate": "Candidate",
+    "match": "Match",
+    "observedAt": "Observation date",
+    "recommendation": "Recommendation",
+    "overall": "Overall rating",
+    "potential": "Potential",
+    "criteria": "Criteria (1–10)",
+    "comment": "Comment",
+    "videos": "Video links",
+    "videosHint": "Separated by spaces or new lines",
+    "savedOnline": "Report saved.",
+    "savedOffline": "No connection: the report is stored on this device and will be sent automatically.",
+    "openCandidate": "Back to candidate",
+    "openPlayer": "Open player profile",
+    "createPlayer": "Create player from candidate",
+    "noReports": "No reports yet.",
+    "offlineMark": "created offline",
+    "shortlistTitle": "Shortlist title",
+    "season": "Season",
+    "createShortlist": "Create shortlist",
+    "noShortlists": "No shortlists yet.",
+    "emptyShortlist": "The shortlist has no candidates yet.",
+    "addToShortlist": "Add to shortlist",
+    "compareHint": "Tick 2–4 candidates to compare their ratings.",
+    "rec": {
+      "Sign": "Sign",
+      "Monitor": "Monitor",
+      "Reject": "Reject"
+    }
+  },
+  "contracts": {
+    "tabs": {
+      "contracts": "Contracts",
+      "expiring": "Expiring",
+      "transfers": "Transfers",
+      "windows": "Transfer windows"
+    },
+    "party": "Party",
+    "partyTypeLabel": "Party type",
+    "partyType": {
+      "Player": "Player",
+      "Staff": "Staff member"
+    },
+    "type": "Type",
+    "types": {
+      "Professional": "Professional",
+      "Youth": "Youth",
+      "Loan": "Loan",
+      "Staff": "Staff"
+    },
+    "period": "Period",
+    "salary": "Salary",
+    "status": "Status",
+    "daysLeft": "Days left",
+    "bonus": "Bonus terms",
+    "currency": "Currency",
+    "start": "Start",
+    "end": "End",
+    "releaseClause": "Release clause",
+    "extension": "Extension option until",
+    "hidden": "Hidden (aggregates only)",
+    "add": "Add contract",
+    "none": "No contracts.",
+    "noneExpiring": "No expiring contracts.",
+    "withinDays": "Within, days",
+    "statuses": {
+      "Draft": "Draft",
+      "Active": "Active",
+      "Expired": "Expired",
+      "Terminated": "Terminated"
+    },
+    "activate": "Activate",
+    "terminate": "Terminate",
+    "documents": "Documents",
+    "file": "File",
+    "note": "Note",
+    "uploadVersion": "Upload new version",
+    "download": "Download",
+    "noDocuments": "No documents yet.",
+    "compare": "Compare versions",
+    "from": "Version A",
+    "to": "Version B",
+    "identical": "Identical",
+    "different": "Different",
+    "sizeDelta": "Size difference: {{bytes}} bytes",
+    "noTextDiff": "A text diff is only available for text files — open both versions via the links.",
+    "summary": {
+      "active": "Active contracts",
+      "draft": "Drafts",
+      "expiring": "Expiring within 180 days",
+      "payroll": "Payroll"
+    }
+  },
+  "transfers": {
+    "add": "Add transfer",
+    "none": "No transfers.",
+    "subject": "Player / candidate",
+    "direction": "Direction",
+    "kind": "Kind",
+    "club": "Counterparty club",
+    "fee": "Fee",
+    "window": "Transfer window",
+    "candidates": "Candidates",
+    "players": "Players",
+    "windowName": "Window name",
+    "opensAt": "Opens",
+    "closesAt": "Closes",
+    "registrationDeadline": "Registration deadline",
+    "noWindows": "No transfer windows.",
+    "dir": {
+      "In": "Incoming",
+      "Out": "Outgoing"
+    },
+    "kinds": {
+      "Permanent": "Permanent",
+      "LoanIn": "Loan in",
+      "LoanOut": "Loan out"
+    },
+    "statuses": {
+      "Negotiation": "Negotiation",
+      "TermsAgreed": "Terms agreed",
+      "Signed": "Signed",
+      "SubmittedForRegistration": "Submitted for registration",
+      "Registered": "Registered",
+      "Cancelled": "Cancelled"
+    },
+    "stages": "Transfer stages",
+    "nextStage": "Next stage: {{stage}}",
+    "missingDocs": "Mandatory documents missing",
+    "readyToAdvance": "All mandatory documents are present.",
+    "advance": "Advance to next stage",
+    "cancel": "Cancel transfer",
+    "docType": "Document type",
+    "upload": "Upload document",
+    "docTypes": {
+      "TermSheet": "Term sheet",
+      "AgentAgreement": "Agent agreement",
+      "SignedContract": "Signed contract",
+      "TransferAgreement": "Transfer agreement",
+      "MedicalCertificate": "Medical certificate",
+      "RegistrationForm": "Registration form",
+      "PassportCopy": "Passport copy",
+      "FederationConfirmation": "Federation confirmation"
+    },
+    "missing": "documents missing: {{count}}"
+  },
+  "tk": {
+    "tabs": {
+      "events": "Sale events",
+      "stadium": "Stadium & sectors",
+      "fans": "Fans",
+      "seasons": "Season tickets"
+    },
+    "noEvents": "No sale events yet: they appear when a home match is created.",
+    "event": "Event",
+    "kickoff": "Kickoff",
+    "status": "Status",
+    "limit": "Limit",
+    "details": "Details",
+    "open": "Open sale",
+    "pause": "Pause",
+    "close": "Close",
+    "st": {
+      "Draft": "Draft",
+      "Open": "Open",
+      "Paused": "Paused",
+      "Closed": "Closed",
+      "Postponed": "Postponed",
+      "Cancelled": "Cancelled"
+    },
+    "sold": "Sold",
+    "held": "Held",
+    "revenue": "Revenue",
+    "scanned": "Entered",
+    "sector": "Sector",
+    "price": "Price, ₴",
+    "stadium": "Stadium",
+    "city": "City",
+    "seats": "Seats",
+    "home": "home",
+    "sectors": "Sectors",
+    "name": "Name",
+    "away": "Away",
+    "tickets": "Tickets",
+    "spent": "Spent",
+    "season": "Season",
+    "active": "Active",
+    "inactive": "Inactive",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "kind": "Kind",
+    "full": "Full season",
+    "half": "Half season",
+    "validFrom": "Valid from",
+    "validTo": "Valid to",
+    "create": "Create",
+    "noStadium": "No sectors yet. Set up the stadium before creating sale events.",
+    "noFans": "No fans yet: they appear after signing up on the fan portal.",
+    "noSeasons": "No season tickets yet. Create one to start season sales."
+  },
+  "an": {
+    "tabs": {
+      "readiness": "Squad readiness",
+      "injuries": "Injuries",
+      "costs": "Contract costs",
+      "sales": "Ticket sales",
+      "attendance": "Attendance",
+      "membership": "Membership"
+    },
+    "empty": "No data yet. It appears after the first events (matches, sales, accruals).",
+    "aggregateOnly": "Only aggregated data without player names is shown.",
+    "player": "Player",
+    "statusLabel": "Clearance",
+    "match": "Match",
+    "sector": "Sector",
+    "tickets": "Tickets",
+    "revenue": "Revenue",
+    "sold": "Sold",
+    "scanned": "Scanned",
+    "status": {
+      "Cleared": "Cleared",
+      "LimitedClearance": "Limited clearance",
+      "IndividualTraining": "Individual training",
+      "NotCleared": "Not available"
+    },
+    "party": {
+      "Player": "Players",
+      "Staff": "Staff"
+    },
+    "readiness": {
+      "chart": "Squad readiness by clearance status"
+    },
+    "injuries": {
+      "summary": "Season {{season}}: {{days}} days unavailable, players: {{players}}",
+      "chart": "Unavailable days by player"
+    },
+    "costs": {
+      "chart": "Contract costs by month"
+    },
+    "sales": {
+      "summary": "Tickets sold: {{tickets}}, revenue: {{revenue}} UAH",
+      "chart": "Tickets sold by sector"
+    },
+    "attendance": {
+      "chart": "Scanned at the gate by match"
+    },
+    "membership": {
+      "total": "Active members: {{n}}",
+      "chart": "Members by tier"
+    }
+  },
+  "fin": {
+    "period": "Period",
+    "runAccruals": "Accrue contracts",
+    "export": "Export CSV",
+    "accrued": "Accrual rows created: {{n}}",
+    "exported": "File exported and saved; a repeated export of this period excludes rows already exported.",
+    "exportHint": "Only not yet exported revenue and accruals of the selected month are exported (format: docs/integrations/accounting-export.md).",
+    "batches": "Export batches",
+    "noBatches": "No exports yet. Choose a period and press “Export CSV”.",
+    "createdAt": "Created",
+    "rows": "Rows",
+    "revenue": "Latest revenue",
+    "noRevenue": "No revenue yet: it appears after tickets are sold.",
+    "date": "Date",
+    "type": "Type",
+    "amount": "Amount"
+  },
+  "dsr": {
+    "title": "Data subject requests",
+    "subjectType": "Subject",
+    "subjectId": "Subject id",
+    "subjectIdHint": "Player, staff member (Core id) or fan (account id)",
+    "kind": "Action",
+    "reason": "Basis (optional)",
+    "create": "Create request",
+    "empty": "No requests yet.",
+    "statusLabel": "Status",
+    "requestedAt": "Created",
+    "download": "Download archive",
+    "retention": "retention",
+    "anonymizeWarning": "I understand: personal data will be replaced by a pseudonym and this cannot be undone",
+    "medicalHint": "The medical part of the archive is added only after a doctor (Medical role) confirms.",
+    "subject": {
+      "Player": "Player",
+      "Staff": "Staff member",
+      "Fan": "Fan"
+    },
+    "kindName": {
+      "Export": "Data export",
+      "Anonymize": "Anonymization"
+    },
+    "status": {
+      "Pending": "In progress",
+      "AwaitingMedicalConfirmation": "Awaiting doctor confirmation",
+      "Completed": "Completed",
+      "Failed": "Failed"
+    },
+    "medicalTitle": "Medical data export requests",
+    "medicalConfirmHint": "Confirm only if the request is lawful: the medical part will be included in the archive.",
+    "medicalItem": "Player {{id}} · {{date}}",
+    "confirmMedical": "Confirm medical part"
+  }
+}

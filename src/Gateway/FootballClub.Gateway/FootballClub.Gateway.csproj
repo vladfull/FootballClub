@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Yarp.ReverseProxy" Version="2.3.0" />
+    <ProjectReference Include="../../BuildingBlocks/FootballClub.BuildingBlocks.Web/FootballClub.BuildingBlocks.Web.csproj" />
+  </ItemGroup>
+</Project>

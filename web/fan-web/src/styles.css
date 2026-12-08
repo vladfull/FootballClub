@@ -1,0 +1,16 @@
+body { font-family: system-ui, sans-serif; margin: 0; }
+nav a { margin-right: 12px; }
+.card { border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin: 8px 0; }
+.err { color: #b71c1c; }
+.sectors { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 6px; }
+.sectors button[aria-pressed="true"] { background: #1565c0; color: #fff; }
+/* ряди стоять поруч, скільки вміщує ширина вікна: від 1 колонки на телефоні */
+.seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px 24px; margin-top: 12px; }
+.seat-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.reserve-bar { position: sticky; bottom: 0; margin: 12px 0 0; padding: 8px 0; background: #fff; border-top: 1px solid #ddd; }
+.seat { padding: 6px 0; border: 1px solid #888; border-radius: 4px; background: #e8f5e9; cursor: pointer; font-size: 12px; }
+.seat[disabled] { background: #ddd; color: #888; cursor: not-allowed; }
+.seat.sel { background: #1565c0; color: #fff; }
+.row-label { font-size: 12px; margin-bottom: 4px; }
+button { padding: 8px 12px; }
+img.qr { width: 200px; height: 200px; }

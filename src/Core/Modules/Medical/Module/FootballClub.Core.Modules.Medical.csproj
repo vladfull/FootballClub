@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>FootballClub.Core.Modules.Medical</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../../../../BuildingBlocks/FootballClub.BuildingBlocks.Web/FootballClub.BuildingBlocks.Web.csproj" />
+    <ProjectReference Include="../../../../BuildingBlocks/FootballClub.BuildingBlocks.Messaging/FootballClub.BuildingBlocks.Messaging.csproj" />
+    <ProjectReference Include="../../../../Shared/FootballClub.IntegrationEvents/FootballClub.IntegrationEvents.csproj" />
+    <ProjectReference Include="../../Notifications/Contracts/FootballClub.Core.Modules.Notifications.Contracts.csproj" />
+    <ProjectReference Include="../../Team/Contracts/FootballClub.Core.Modules.Team.Contracts.csproj" />
+    <ProjectReference Include="../Contracts/FootballClub.Core.Modules.Medical.Contracts.csproj" />
+    <ProjectReference Include="../../../../BuildingBlocks/FootballClub.BuildingBlocks.Domain/FootballClub.BuildingBlocks.Domain.csproj" />
+    <ProjectReference Include="../../../../BuildingBlocks/FootballClub.BuildingBlocks.Persistence/FootballClub.BuildingBlocks.Persistence.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Privacy/Contracts/FootballClub.Core.Modules.Privacy.Contracts.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <!-- Design-пакет EF (лише для dotnet ef, PrivateAssets=all) тягне транзитивні пакети з відомими вразливостями; у збірку для запуску вони не потрапляють. -->
+    <NoWarn>$(NoWarn);NU1902;NU1903</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../BuildingBlocks/FootballClub.BuildingBlocks.Web/FootballClub.BuildingBlocks.Web.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/FootballClub.BuildingBlocks.Messaging/FootballClub.BuildingBlocks.Messaging.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/FootballClub.BuildingBlocks.Persistence/FootballClub.BuildingBlocks.Persistence.csproj" />
+    <ProjectReference Include="../Modules/Team/Module/FootballClub.Core.Modules.Team.csproj" />
+    <ProjectReference Include="../Modules/Training/Module/FootballClub.Core.Modules.Training.csproj" />
+    <ProjectReference Include="../Modules/Medical/Module/FootballClub.Core.Modules.Medical.csproj" />
+    <ProjectReference Include="../Modules/Scouting/Module/FootballClub.Core.Modules.Scouting.csproj" />
+    <ProjectReference Include="../Modules/Contracts/Module/FootballClub.Core.Modules.Contracts.csproj" />
+    <ProjectReference Include="../Modules/Finance/Module/FootballClub.Core.Modules.Finance.csproj" />
+    <ProjectReference Include="../Modules/Privacy/Module/FootballClub.Core.Modules.Privacy.csproj" />
+    <ProjectReference Include="../Modules/Audit/Module/FootballClub.Core.Modules.Audit.csproj" />
+    <ProjectReference Include="../Modules/Notifications/Module/FootballClub.Core.Modules.Notifications.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0" PrivateAssets="all" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="10.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+  </ItemGroup>
+</Project>

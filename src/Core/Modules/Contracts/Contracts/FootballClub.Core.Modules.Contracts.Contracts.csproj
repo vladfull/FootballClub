@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>FootballClub.Core.Modules.Contracts.Contracts</RootNamespace>
+  </PropertyGroup>
+</Project>

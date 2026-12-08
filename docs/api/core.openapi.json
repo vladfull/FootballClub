@@ -1,0 +1,6263 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "FootballClub.Core.Host | v1",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5002/"
+    }
+  ],
+  "paths": {
+    "/health/live": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/audit/changes": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "entityType",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entityId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/players/{id}/history": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/audit/access": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "resourceType",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "resourceId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/teams": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTeamRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/staff": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateStaffRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/medical/players/{id}/clearance": {
+      "put": {
+        "tags": [
+          "ClearanceEndpoints"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeClearanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/clearance": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "teamId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/clearance/summary": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "teamId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/microcycles": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMicrocycleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/microcycles/{id}": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchMicrocycleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/microcycles/{id}/copy": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopyMicrocycleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/sessions": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/SessionStatus"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{id}": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchSessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{id}/cancel": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelSessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{id}/complete": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{id}/copy": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopySessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/copy-week": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopyWeekRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{id}/exercises": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExerciseInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{id}/exercises/{exerciseId}": {
+      "patch": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "exerciseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExerciseInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "exerciseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{id}/participants": {
+      "put": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutParticipantsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/training/summary": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/load-imports": {
+      "post": {
+        "tags": [
+          "LoadImportEndpoints"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/load-imports/{id}": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/players/{id}/load": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/teams/{id}/load-flags": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/teams/{id}/load-flags/summary": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/teams/{id}/load": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/training/settings": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcwrSettingsDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/candidates": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "position",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCandidateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/{id}": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchCandidateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/rating-criteria": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "positionGroup",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/scout-reports": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "candidateId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/scout-reports/{id}": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/shortlists": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "position",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShortlistRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/shortlists/{id}": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShortlistRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/shortlists/{id}/items": {
+      "put": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutShortlistItemsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/shortlists/{id}/compare": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "candidateIds",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/transfer-windows": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransferWindowRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/transfer-windows/{id}": {
+      "put": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransferWindowRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/required-documents": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "unread",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/{id}/read": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/test/ping": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "message",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/players/{id}/external-ids": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/players/{id}/external-ids/{provider}": {
+      "put": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutExternalIdRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/players": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "teamId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PlayerStatus"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePlayerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/players/{id}": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchPlayerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/players/from-candidate/{candidateId}": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "candidateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFromCandidateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/players/{id}/archive": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/matches": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/MatchStatus"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/matches/{id}": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchMatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/matches/{id}/postpone": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostponeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/matches/{id}/suspend": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ReasonRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/matches/{id}/resume": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ReasonRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/matches/{id}/cancel": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ReasonRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/matches/{id}/result": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResultRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/matches/{id}/squad": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutSquadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/matches/{id}/squad/submit": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/medical/players/{id}/card": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutCardRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/medical/cases": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "playerId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/CaseStatus"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCaseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/medical/cases/{id}": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchCaseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/medical/cases/{id}/close": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/medical/players/{id}/records": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "caseId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/medical/records": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRecordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/medical/records/{id}/void": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VoidRecordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/medical/checkups": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "playerId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "open",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCheckupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/medical/checkups/{id}/done": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/medical/approvers": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/contracts": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "partyId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ContractStatus"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContractRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/contracts/expiring": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "withinDays",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/contracts/summary": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/contracts/{id}": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContractRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/contracts/{id}/activate": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/contracts/{id}/terminate": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/contracts/{id}/documents": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/contracts/{id}/documents/{version}/download": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/contracts/{id}/documents/compare": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/transfers": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/TransferStatus"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/TransferDirection"
+            }
+          },
+          {
+            "name": "windowId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTransferRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/transfers/summary": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/transfers/{id}": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTransferRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/transfers/{id}/advance": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AdvanceTransferRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/transfers/{id}/cancel": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CancelTransferRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/transfers/{id}/documents": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/transfers/{id}/documents/{docId}/download": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "docId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/reminders/settings": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReminderSettingsDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/reminders/recipients": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecipientRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/reminders/recipients/{id}": {
+      "delete": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/reminders": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/reminders/run": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "asOf",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/finance/revenue": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/finance/accruals": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "period",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/finance/accruals/run": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "period",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/finance/exports": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "period",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/data-subject-requests": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDataSubjectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/RequestStatus"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/data-subject-requests/retention/run": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/data-subject-requests/{id}": {
+      "get": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/data-subject-requests/{id}/confirm-medical": {
+      "post": {
+        "tags": [
+          "FootballClub.Core.Host"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AcwrSettingsDto": {
+        "required": [
+          "highThreshold",
+          "lowThreshold"
+        ],
+        "type": "object",
+        "properties": {
+          "highThreshold": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Верхній поріг.",
+            "format": "double"
+          },
+          "lowThreshold": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Нижній поріг.",
+            "format": "double"
+          }
+        },
+        "description": "Пороги ACWR у API."
+      },
+      "AdvanceTransferRequest": {
+        "required": [
+          "teamId",
+          "firstNameEn",
+          "lastNameEn"
+        ],
+        "type": "object",
+        "properties": {
+          "teamId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Команда нового гравця.",
+            "format": "uuid"
+          },
+          "firstNameEn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ім'я латиницею."
+          },
+          "lastNameEn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Прізвище латиницею."
+          }
+        },
+        "description": "Параметри просування; потрібні, якщо при реєстрації вхідного трансферу створюється новий гравець."
+      },
+      "CancelSessionRequest": {
+        "required": [
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Причина."
+          }
+        },
+        "description": "Тіло скасування тренування."
+      },
+      "CancelTransferRequest": {
+        "required": [
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Причина."
+          }
+        },
+        "description": "Тіло скасування."
+      },
+      "CaseStatus": {
+        "enum": [
+          "Open",
+          "Closed",
+          null
+        ]
+      },
+      "CaseType": {
+        "enum": [
+          "Injury",
+          "Illness",
+          "Other"
+        ],
+        "description": "Тип медичного випадку (розд. 7.1 ТЗ)."
+      },
+      "ChangeClearanceRequest": {
+        "required": [
+          "status",
+          "reasonPublic",
+          "restrictions",
+          "expectedReturnDate",
+          "approvedBy",
+          "caseId",
+          "reason",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "description": "Новий статус.",
+            "$ref": "#/components/schemas/ClearanceState"
+          },
+          "reasonPublic": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Причина без діагнозу (бачать тренери й директор)."
+          },
+          "restrictions": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Обмеження (для `LimitedClearance`)."
+          },
+          "expectedReturnDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Очікувана дата повернення.",
+            "format": "date"
+          },
+          "approvedBy": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Користувач-тренер із фізпідготовки, що погодив перехід `IndividualTraining → LimitedClearance`.",
+            "format": "uuid"
+          },
+          "caseId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Медичний випадок (за замовчуванням — відкритий випадок гравця).",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Службове пояснення зміни для журналу змін (без діагнозу)."
+          },
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Версія поточного статусу для оптимістичного блокування (0/відсутня для першого запису).",
+            "format": "uint32"
+          }
+        },
+        "description": "Тіло запиту зміни статусу допуску (FR-09)."
+      },
+      "ClearanceState": {
+        "enum": [
+          "Cleared",
+          "LimitedClearance",
+          "IndividualTraining",
+          "NotCleared"
+        ],
+        "description": "Статус допуску гравця (розд. 7.1, 8.1 ТЗ); значення збігаються з рядками в БД і в API."
+      },
+      "ContractRequest": {
+        "required": [
+          "partyType",
+          "partyId",
+          "contractType",
+          "startDate",
+          "endDate",
+          "salary",
+          "currency",
+          "bonusTerms",
+          "extensionOptionUntil",
+          "releaseClause",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "partyType": {
+            "description": "Тип сторони.",
+            "$ref": "#/components/schemas/PartyType"
+          },
+          "partyId": {
+            "type": "string",
+            "description": "Сторона.",
+            "format": "uuid"
+          },
+          "contractType": {
+            "description": "Тип.",
+            "$ref": "#/components/schemas/ContractType"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Початок.",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Закінчення.",
+            "format": "date"
+          },
+          "salary": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Зарплата.",
+            "format": "double"
+          },
+          "currency": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Валюта."
+          },
+          "bonusTerms": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Бонуси."
+          },
+          "extensionOptionUntil": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Опція продовження.",
+            "format": "date"
+          },
+          "releaseClause": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Сума розірвання.",
+            "format": "double"
+          },
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Версія (для зміни).",
+            "format": "uint32"
+          }
+        },
+        "description": "Тіло створення/зміни контракту."
+      },
+      "ContractStatus": {
+        "enum": [
+          "Draft",
+          "Active",
+          "Expired",
+          "Terminated",
+          null
+        ]
+      },
+      "ContractType": {
+        "enum": [
+          "Professional",
+          "Youth",
+          "Loan",
+          "Staff"
+        ],
+        "description": "Тип контракту (розд. 7.1 ТЗ)."
+      },
+      "CopyMicrocycleRequest": {
+        "required": [
+          "startDate"
+        ],
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string",
+            "description": "Перший день нового мікроциклу.",
+            "format": "date"
+          }
+        },
+        "description": "Тіло копіювання мікроциклу (тижня)."
+      },
+      "CopySessionRequest": {
+        "required": [
+          "startsAt"
+        ],
+        "type": "object",
+        "properties": {
+          "startsAt": {
+            "type": "string",
+            "description": "Новий початок.",
+            "format": "date-time"
+          }
+        },
+        "description": "Тіло копіювання тренування."
+      },
+      "CopyWeekRequest": {
+        "required": [
+          "teamId",
+          "from",
+          "to"
+        ],
+        "type": "object",
+        "properties": {
+          "teamId": {
+            "type": "string",
+            "description": "Команда.",
+            "format": "uuid"
+          },
+          "from": {
+            "type": "string",
+            "description": "Перший день вихідного тижня (7 днів).",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "description": "Перший день цільового тижня.",
+            "format": "date"
+          }
+        },
+        "description": "Тіло копіювання тижня тренувань."
+      },
+      "CreateCandidateRequest": {
+        "required": [
+          "firstName",
+          "lastName",
+          "birthDate",
+          "nationalities",
+          "currentClub",
+          "positions",
+          "agentContact",
+          "marketValueEstimate"
+        ],
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "description": "Ім'я."
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Прізвище."
+          },
+          "birthDate": {
+            "type": "string",
+            "description": "Дата народження.",
+            "format": "date"
+          },
+          "nationalities": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Громадянства."
+          },
+          "currentClub": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Поточний клуб."
+          },
+          "positions": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Позиції."
+          },
+          "agentContact": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Контакт агента."
+          },
+          "marketValueEstimate": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Орієнтовна вартість.",
+            "format": "double"
+          }
+        },
+        "description": "Тіло створення кандидата."
+      },
+      "CreateCaseRequest": {
+        "required": [
+          "playerId",
+          "caseType",
+          "bodyArea",
+          "severity",
+          "diagnosis",
+          "mechanism",
+          "expectedReturnDate"
+        ],
+        "type": "object",
+        "properties": {
+          "playerId": {
+            "type": "string",
+            "description": "Гравець.",
+            "format": "uuid"
+          },
+          "caseType": {
+            "description": "Тип випадку.",
+            "$ref": "#/components/schemas/CaseType"
+          },
+          "bodyArea": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ділянка тіла."
+          },
+          "severity": {
+            "description": "Тяжкість.",
+            "$ref": "#/components/schemas/Severity"
+          },
+          "diagnosis": {
+            "type": "string",
+            "description": "Діагноз."
+          },
+          "mechanism": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Механізм травми."
+          },
+          "expectedReturnDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Очікувана дата повернення.",
+            "format": "date"
+          }
+        },
+        "description": "Тіло запиту відкриття медичного випадку."
+      },
+      "CreateCheckupRequest": {
+        "required": [
+          "playerId",
+          "caseId",
+          "dueAt",
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "playerId": {
+            "type": "string",
+            "description": "Гравець.",
+            "format": "uuid"
+          },
+          "caseId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Випадок.",
+            "format": "uuid"
+          },
+          "dueAt": {
+            "type": "string",
+            "description": "Коли.",
+            "format": "date-time"
+          },
+          "kind": {
+            "type": "string",
+            "description": "Вид огляду."
+          }
+        },
+        "description": "Тіло запиту планування огляду."
+      },
+      "CreateDataSubjectRequest": {
+        "required": [
+          "subjectType",
+          "subjectId",
+          "kind",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "subjectType": {
+            "description": "Player, Staff або Fan.",
+            "$ref": "#/components/schemas/SubjectType"
+          },
+          "subjectId": {
+            "type": "string",
+            "description": "Ідентифікатор суб'єкта.",
+            "format": "uuid"
+          },
+          "kind": {
+            "description": "Export або Anonymize.",
+            "$ref": "#/components/schemas/RequestKind"
+          },
+          "reason": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Підстава запиту (необов'язково)."
+          }
+        },
+        "description": "Тіло створення запиту суб'єкта даних."
+      },
+      "CreateFromCandidateRequest": {
+        "required": [
+          "teamId",
+          "firstNameEn",
+          "lastNameEn",
+          "passportNo",
+          "preferredFoot",
+          "heightCm",
+          "weightKg",
+          "shirtNumber",
+          "guardianContact"
+        ],
+        "type": "object",
+        "properties": {
+          "teamId": {
+            "type": "string",
+            "description": "Команда.",
+            "format": "uuid"
+          },
+          "firstNameEn": {
+            "type": "string",
+            "description": "Ім'я латиницею."
+          },
+          "lastNameEn": {
+            "type": "string",
+            "description": "Прізвище латиницею."
+          },
+          "passportNo": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Номер паспорта."
+          },
+          "preferredFoot": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Провідна нога."
+          },
+          "heightCm": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Зріст, см.",
+            "format": "int32"
+          },
+          "weightKg": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Вага, кг.",
+            "format": "int32"
+          },
+          "shirtNumber": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Ігровий номер.",
+            "format": "int32"
+          },
+          "guardianContact": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Контакт опікуна."
+          }
+        },
+        "description": "Тіло запиту створення гравця з кандидата: решту полів беруть із кандидата."
+      },
+      "CreateMatchRequest": {
+        "required": [
+          "competition",
+          "opponent",
+          "kickoffAt",
+          "venue"
+        ],
+        "type": "object",
+        "properties": {
+          "competition": {
+            "type": "string",
+            "description": "Змагання."
+          },
+          "opponent": {
+            "type": "string",
+            "description": "Суперник."
+          },
+          "kickoffAt": {
+            "type": "string",
+            "description": "Час початку.",
+            "format": "date-time"
+          },
+          "venue": {
+            "description": "Місце проведення.",
+            "$ref": "#/components/schemas/MatchVenue"
+          }
+        },
+        "description": "Тіло запиту створення матчу."
+      },
+      "CreateMicrocycleRequest": {
+        "required": [
+          "teamId",
+          "startDate",
+          "endDate",
+          "goal"
+        ],
+        "type": "object",
+        "properties": {
+          "teamId": {
+            "type": "string",
+            "description": "Команда.",
+            "format": "uuid"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Перший день.",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Останній день.",
+            "format": "date"
+          },
+          "goal": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Мета."
+          }
+        },
+        "description": "Тіло створення мікроциклу."
+      },
+      "CreatePlayerRequest": {
+        "required": [
+          "firstName",
+          "lastName",
+          "firstNameEn",
+          "lastNameEn",
+          "birthDate",
+          "nationalities",
+          "passportNo",
+          "positions",
+          "preferredFoot",
+          "heightCm",
+          "weightKg",
+          "shirtNumber",
+          "teamId",
+          "guardianContact"
+        ],
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "description": "Ім'я."
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Прізвище."
+          },
+          "firstNameEn": {
+            "type": "string",
+            "description": "Ім'я латиницею."
+          },
+          "lastNameEn": {
+            "type": "string",
+            "description": "Прізвище латиницею."
+          },
+          "birthDate": {
+            "type": "string",
+            "description": "Дата народження.",
+            "format": "date"
+          },
+          "nationalities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Громадянства (≥ 1)."
+          },
+          "passportNo": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Номер паспорта."
+          },
+          "positions": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Позиції."
+          },
+          "preferredFoot": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Провідна нога (`Left`, `Right`, `Both`)."
+          },
+          "heightCm": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Зріст, см.",
+            "format": "int32"
+          },
+          "weightKg": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Вага, кг.",
+            "format": "int32"
+          },
+          "shirtNumber": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Ігровий номер.",
+            "format": "int32"
+          },
+          "teamId": {
+            "type": "string",
+            "description": "Команда.",
+            "format": "uuid"
+          },
+          "guardianContact": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Контакт опікуна (обов'язковий для неповнолітніх)."
+          }
+        },
+        "description": "Тіло запиту створення гравця (FR-03)."
+      },
+      "CreateRecordRequest": {
+        "required": [
+          "playerId",
+          "caseId",
+          "recordType",
+          "clinicalNotes",
+          "recordedAt",
+          "attachmentKeys"
+        ],
+        "type": "object",
+        "properties": {
+          "playerId": {
+            "type": "string",
+            "description": "Гравець.",
+            "format": "uuid"
+          },
+          "caseId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Випадок.",
+            "format": "uuid"
+          },
+          "recordType": {
+            "description": "Тип запису.",
+            "$ref": "#/components/schemas/RecordType"
+          },
+          "clinicalNotes": {
+            "type": "string",
+            "description": "Клінічні нотатки."
+          },
+          "recordedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Момент події (за замовчуванням — зараз).",
+            "format": "date-time"
+          },
+          "attachmentKeys": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Ключі вкладень."
+          }
+        },
+        "description": "Тіло запиту додавання медичного запису."
+      },
+      "CreateReportRequest": {
+        "required": [
+          "clientGeneratedId",
+          "candidateId",
+          "matchObserved",
+          "observedAt",
+          "ratings",
+          "overallRating",
+          "potentialRating",
+          "recommendation",
+          "comment",
+          "videoLinks",
+          "createdOffline"
+        ],
+        "type": "object",
+        "properties": {
+          "clientGeneratedId": {
+            "type": "string",
+            "description": "Ідентифікатор, згенерований клієнтом.",
+            "format": "uuid"
+          },
+          "candidateId": {
+            "type": "string",
+            "description": "Кандидат.",
+            "format": "uuid"
+          },
+          "matchObserved": {
+            "type": "string",
+            "description": "Матч."
+          },
+          "observedAt": {
+            "type": "string",
+            "description": "Коли спостерігали.",
+            "format": "date-time"
+          },
+          "ratings": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            },
+            "description": "Оцінки за критеріями."
+          },
+          "overallRating": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Загальна оцінка.",
+            "format": "int32"
+          },
+          "potentialRating": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Потенціал.",
+            "format": "int32"
+          },
+          "recommendation": {
+            "description": "Рекомендація.",
+            "$ref": "#/components/schemas/Recommendation"
+          },
+          "comment": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Коментар."
+          },
+          "videoLinks": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Відео."
+          },
+          "createdOffline": {
+            "type": "boolean",
+            "description": "Чи створено офлайн."
+          }
+        },
+        "description": "Тіло створення звіту (`clientGeneratedId` обов'язковий, FR-10)."
+      },
+      "CreateSessionRequest": {
+        "required": [
+          "teamId",
+          "microcycleId",
+          "startsAt",
+          "durationMin",
+          "type",
+          "plannedLoad",
+          "exercises",
+          "participants"
+        ],
+        "type": "object",
+        "properties": {
+          "teamId": {
+            "type": "string",
+            "description": "Команда.",
+            "format": "uuid"
+          },
+          "microcycleId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Мікроцикл.",
+            "format": "uuid"
+          },
+          "startsAt": {
+            "type": "string",
+            "description": "Початок.",
+            "format": "date-time"
+          },
+          "durationMin": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Тривалість, хв.",
+            "format": "int32"
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип."
+          },
+          "plannedLoad": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Планове навантаження (якщо немає вправ).",
+            "format": "int32"
+          },
+          "exercises": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ExerciseInput"
+            },
+            "description": "Вправи."
+          },
+          "participants": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ParticipantInput"
+            },
+            "description": "Учасники."
+          }
+        },
+        "description": "Тіло створення тренування."
+      },
+      "CreateStaffRequest": {
+        "required": [
+          "userId",
+          "firstName",
+          "lastName",
+          "position",
+          "department",
+          "teamIds"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Обліковий запис Identity.",
+            "format": "uuid"
+          },
+          "firstName": {
+            "type": "string",
+            "description": "Ім'я."
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Прізвище."
+          },
+          "position": {
+            "type": "string",
+            "description": "Посада."
+          },
+          "department": {
+            "type": "string",
+            "description": "Відділ."
+          },
+          "teamIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Команди."
+          }
+        },
+        "description": "Тіло запиту створення працівника."
+      },
+      "CreateTeamRequest": {
+        "required": [
+          "name",
+          "category",
+          "ageGroup"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Назва."
+          },
+          "category": {
+            "description": "Категорія.",
+            "$ref": "#/components/schemas/TeamCategory"
+          },
+          "ageGroup": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Вікова група."
+          }
+        },
+        "description": "Тіло запиту створення команди."
+      },
+      "CreateTransferRequest": {
+        "required": [
+          "direction",
+          "kind",
+          "playerId",
+          "candidateId",
+          "counterpartyClub",
+          "fee",
+          "windowId",
+          "responsibleId"
+        ],
+        "type": "object",
+        "properties": {
+          "direction": {
+            "description": "Напрям.",
+            "$ref": "#/components/schemas/TransferDirection"
+          },
+          "kind": {
+            "description": "Вид.",
+            "$ref": "#/components/schemas/TransferKind"
+          },
+          "playerId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Гравець.",
+            "format": "uuid"
+          },
+          "candidateId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Кандидат.",
+            "format": "uuid"
+          },
+          "counterpartyClub": {
+            "type": "string",
+            "description": "Інший клуб."
+          },
+          "fee": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Сума.",
+            "format": "double"
+          },
+          "windowId": {
+            "type": "string",
+            "description": "Вікно.",
+            "format": "uuid"
+          },
+          "responsibleId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Відповідальний (за замовчуванням — автор).",
+            "format": "uuid"
+          }
+        },
+        "description": "Тіло створення трансферу."
+      },
+      "ExerciseInput": {
+        "required": [
+          "name",
+          "durationMin",
+          "intensity",
+          "plannedLoad"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Назва."
+          },
+          "durationMin": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Тривалість, хв.",
+            "format": "int32"
+          },
+          "intensity": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Інтенсивність 1–10.",
+            "format": "int32"
+          },
+          "plannedLoad": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Планове навантаження (за замовчуванням тривалість × інтенсивність).",
+            "format": "int32"
+          }
+        },
+        "description": "Вправа у запиті."
+      },
+      "MatchStatus": {
+        "enum": [
+          "Scheduled",
+          "Suspended",
+          "Postponed",
+          "Played",
+          "Cancelled",
+          null
+        ]
+      },
+      "MatchVenue": {
+        "enum": [
+          "Home",
+          "Away",
+          "Neutral",
+          null
+        ]
+      },
+      "ParticipantInput": {
+        "required": [
+          "playerId",
+          "participation"
+        ],
+        "type": "object",
+        "properties": {
+          "playerId": {
+            "type": "string",
+            "description": "Гравець.",
+            "format": "uuid"
+          },
+          "participation": {
+            "description": "Характер участі.",
+            "$ref": "#/components/schemas/Participation"
+          }
+        },
+        "description": "Учасник у запиті."
+      },
+      "Participation": {
+        "enum": [
+          "Full",
+          "Modified",
+          "Individual",
+          "Absent"
+        ],
+        "description": "Участь гравця в тренуванні."
+      },
+      "PartyType": {
+        "enum": [
+          "Player",
+          "Staff"
+        ],
+        "description": "Сторона контракту."
+      },
+      "PatchCandidateRequest": {
+        "required": [
+          "version",
+          "firstName",
+          "lastName",
+          "birthDate",
+          "nationalities",
+          "currentClub",
+          "positions",
+          "agentContact",
+          "marketValueEstimate"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Версія.",
+            "format": "uint32"
+          },
+          "firstName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ім'я."
+          },
+          "lastName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Прізвище."
+          },
+          "birthDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Дата народження.",
+            "format": "date"
+          },
+          "nationalities": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Громадянства."
+          },
+          "currentClub": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Поточний клуб."
+          },
+          "positions": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Позиції."
+          },
+          "agentContact": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Контакт агента."
+          },
+          "marketValueEstimate": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Орієнтовна вартість.",
+            "format": "double"
+          }
+        },
+        "description": "Тіло зміни кандидата."
+      },
+      "PatchCaseRequest": {
+        "required": [
+          "version",
+          "bodyArea",
+          "severity",
+          "diagnosis",
+          "mechanism",
+          "expectedReturnDate"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Версія для оптимістичного блокування.",
+            "format": "uint32"
+          },
+          "bodyArea": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ділянка тіла."
+          },
+          "severity": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Тяжкість.",
+                "$ref": "#/components/schemas/Severity"
+              }
+            ]
+          },
+          "diagnosis": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Діагноз."
+          },
+          "mechanism": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Механізм."
+          },
+          "expectedReturnDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Очікувана дата повернення.",
+            "format": "date"
+          }
+        },
+        "description": "Тіло запиту часткового оновлення випадку."
+      },
+      "PatchMatchRequest": {
+        "required": [
+          "version",
+          "competition",
+          "opponent",
+          "kickoffAt",
+          "venue"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Версія для оптимістичного блокування.",
+            "format": "uint32"
+          },
+          "competition": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Змагання."
+          },
+          "opponent": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Суперник."
+          },
+          "kickoffAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Новий час початку.",
+            "format": "date-time"
+          },
+          "venue": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Місце проведення.",
+                "$ref": "#/components/schemas/MatchVenue"
+              }
+            ]
+          }
+        },
+        "description": "Тіло запиту редагування матчу; `kickoffAt` змінює час (подія `core.match.rescheduled`)."
+      },
+      "PatchMicrocycleRequest": {
+        "required": [
+          "version",
+          "startDate",
+          "endDate",
+          "goal"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Версія.",
+            "format": "uint32"
+          },
+          "startDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Перший день.",
+            "format": "date"
+          },
+          "endDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Останній день.",
+            "format": "date"
+          },
+          "goal": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Мета."
+          }
+        },
+        "description": "Тіло зміни мікроциклу."
+      },
+      "PatchPlayerRequest": {
+        "required": [
+          "version",
+          "firstName",
+          "lastName",
+          "firstNameEn",
+          "lastNameEn",
+          "nationalities",
+          "passportNo",
+          "positions",
+          "preferredFoot",
+          "heightCm",
+          "weightKg",
+          "shirtNumber",
+          "teamId",
+          "guardianContact",
+          "photoObjectKey",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Версія, на основі якої виконано редагування (оптимістичне блокування).",
+            "format": "uint32"
+          },
+          "firstName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ім'я."
+          },
+          "lastName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Прізвище."
+          },
+          "firstNameEn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ім'я латиницею."
+          },
+          "lastNameEn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Прізвище латиницею."
+          },
+          "nationalities": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Громадянства."
+          },
+          "passportNo": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Номер паспорта."
+          },
+          "positions": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Позиції."
+          },
+          "preferredFoot": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Провідна нога."
+          },
+          "heightCm": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Зріст.",
+            "format": "int32"
+          },
+          "weightKg": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Вага.",
+            "format": "int32"
+          },
+          "shirtNumber": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Ігровий номер.",
+            "format": "int32"
+          },
+          "teamId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Команда.",
+            "format": "uuid"
+          },
+          "guardianContact": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Контакт опікуна."
+          },
+          "photoObjectKey": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ключ фото."
+          },
+          "status": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Новий статус (`Active`, `OnLoan`).",
+                "$ref": "#/components/schemas/PlayerStatus"
+              }
+            ]
+          }
+        },
+        "description": "Тіло запиту часткового оновлення гравця; передаються лише змінювані поля, `version` — обов'язкове."
+      },
+      "PatchReportRequest": {
+        "required": [
+          "version",
+          "matchObserved",
+          "observedAt",
+          "ratings",
+          "overallRating",
+          "potentialRating",
+          "recommendation",
+          "comment",
+          "videoLinks"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Версія.",
+            "format": "uint32"
+          },
+          "matchObserved": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Матч."
+          },
+          "observedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Коли спостерігали.",
+            "format": "date-time"
+          },
+          "ratings": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            },
+            "description": "Оцінки."
+          },
+          "overallRating": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Загальна оцінка.",
+            "format": "int32"
+          },
+          "potentialRating": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Потенціал.",
+            "format": "int32"
+          },
+          "recommendation": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Рекомендація.",
+                "$ref": "#/components/schemas/Recommendation"
+              }
+            ]
+          },
+          "comment": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Коментар."
+          },
+          "videoLinks": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Відео."
+          }
+        },
+        "description": "Тіло зміни звіту."
+      },
+      "PatchSessionRequest": {
+        "required": [
+          "version",
+          "startsAt",
+          "durationMin",
+          "type",
+          "plannedLoad",
+          "microcycleId"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Версія для оптимістичного блокування.",
+            "format": "uint32"
+          },
+          "startsAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Початок.",
+            "format": "date-time"
+          },
+          "durationMin": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Тривалість, хв.",
+            "format": "int32"
+          },
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Тип."
+          },
+          "plannedLoad": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Планове навантаження (враховується, лише якщо немає вправ).",
+            "format": "int32"
+          },
+          "microcycleId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Мікроцикл.",
+            "format": "uuid"
+          }
+        },
+        "description": "Тіло зміни тренування."
+      },
+      "PlayerStatus": {
+        "enum": [
+          "PendingRegistration",
+          "Active",
+          "OnLoan",
+          "Archived",
+          "Anonymized",
+          null
+        ]
+      },
+      "PostponeRequest": {
+        "required": [
+          "newKickoffAt",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "newKickoffAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Нова дата (може бути невідомою).",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Причина (обов'язкова)."
+          }
+        },
+        "description": "Тіло запиту перенесення матчу."
+      },
+      "PutCardRequest": {
+        "required": [
+          "bloodType",
+          "allergies",
+          "chronicConditions"
+        ],
+        "type": "object",
+        "properties": {
+          "bloodType": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Група крові."
+          },
+          "allergies": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Алергії."
+          },
+          "chronicConditions": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Хронічні стани."
+          }
+        },
+        "description": "Тіло запиту оновлення картки."
+      },
+      "PutExternalIdRequest": {
+        "required": [
+          "externalId"
+        ],
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "description": "Ідентифікатор у системі провайдера."
+          }
+        },
+        "description": "Тіло запиту прив'язки зовнішнього ідентифікатора."
+      },
+      "PutParticipantsRequest": {
+        "required": [
+          "participants"
+        ],
+        "type": "object",
+        "properties": {
+          "participants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ParticipantInput"
+            },
+            "description": "Учасники."
+          }
+        },
+        "description": "Тіло заміни складу учасників."
+      },
+      "PutShortlistItemsRequest": {
+        "required": [
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShortlistItemInput"
+            },
+            "description": "Кандидати з рангами."
+          }
+        },
+        "description": "Тіло заміни складу шорт-листа."
+      },
+      "PutSquadRequest": {
+        "required": [
+          "players",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "players": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SquadPlayerInput"
+            },
+            "description": "Повний список гравців заявки."
+          },
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Версія заявки (оптимістичне блокування); 0 або відсутня для нової.",
+            "format": "uint32"
+          }
+        },
+        "description": "Тіло запиту збереження заявки."
+      },
+      "ReasonRequest": {
+        "required": [
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Причина."
+          }
+        },
+        "description": "Тіло запиту з причиною (призупинення, скасування, відновлення)."
+      },
+      "RecipientRequest": {
+        "required": [
+          "role",
+          "userId",
+          "email"
+        ],
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "description": "Роль."
+          },
+          "userId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Користувач.",
+            "format": "uuid"
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Пошта."
+          }
+        },
+        "description": "Тіло додавання адресата."
+      },
+      "Recommendation": {
+        "enum": [
+          "Sign",
+          "Monitor",
+          "Reject",
+          null
+        ]
+      },
+      "RecordType": {
+        "enum": [
+          "Examination",
+          "Imaging",
+          "Treatment",
+          "Rehab",
+          "Note"
+        ],
+        "description": "Тип медичного запису (розд. 7.1 ТЗ)."
+      },
+      "ReminderSettingsDto": {
+        "required": [
+          "contractDays",
+          "transferWindowDays",
+          "registrationDays"
+        ],
+        "type": "object",
+        "properties": {
+          "contractDays": {
+            "type": "array",
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            },
+            "description": "До закінчення контракту (за замовчуванням 180, 90, 30)."
+          },
+          "transferWindowDays": {
+            "type": "array",
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            },
+            "description": "До закриття трансферного вікна (14, 3)."
+          },
+          "registrationDays": {
+            "type": "array",
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            },
+            "description": "До кінцевого строку реєстрації (14, 3)."
+          }
+        },
+        "description": "Налаштовані строки нагадувань, дні до події (FR-13)."
+      },
+      "RequestKind": {
+        "enum": [
+          "Export",
+          "Anonymize"
+        ],
+        "description": "Вид запиту суб'єкта даних (FR-23)."
+      },
+      "RequestStatus": {
+        "enum": [
+          "Pending",
+          "AwaitingMedicalConfirmation",
+          "Completed",
+          "Failed",
+          null
+        ]
+      },
+      "ResultRequest": {
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string",
+            "description": "Результат, напр. `2:1`."
+          }
+        },
+        "description": "Тіло запиту внесення результату матчу."
+      },
+      "SessionStatus": {
+        "enum": [
+          "Planned",
+          "Done",
+          "Cancelled",
+          null
+        ]
+      },
+      "Severity": {
+        "enum": [
+          "Mild",
+          "Moderate",
+          "Severe",
+          null
+        ]
+      },
+      "ShortlistItemInput": {
+        "required": [
+          "candidateId",
+          "rank",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "candidateId": {
+            "type": "string",
+            "description": "Кандидат.",
+            "format": "uuid"
+          },
+          "rank": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Місце.",
+            "format": "int32"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Нотатка."
+          }
+        },
+        "description": "Кандидат у запиті складу шорт-листа."
+      },
+      "ShortlistRequest": {
+        "required": [
+          "title",
+          "position",
+          "season"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Назва."
+          },
+          "position": {
+            "type": "string",
+            "description": "Позиція."
+          },
+          "season": {
+            "type": "string",
+            "description": "Сезон."
+          }
+        },
+        "description": "Тіло створення/зміни шорт-листа."
+      },
+      "SquadPlayerInput": {
+        "required": [
+          "playerId",
+          "role"
+        ],
+        "type": "object",
+        "properties": {
+          "playerId": {
+            "type": "string",
+            "description": "Гравець.",
+            "format": "uuid"
+          },
+          "role": {
+            "description": "Роль.",
+            "$ref": "#/components/schemas/SquadRole"
+          }
+        },
+        "description": "Елемент тіла запиту заявки."
+      },
+      "SquadRole": {
+        "enum": [
+          "Starter",
+          "Substitute"
+        ],
+        "description": "Роль гравця в заявці."
+      },
+      "SubjectType": {
+        "enum": [
+          "Player",
+          "Staff",
+          "Fan"
+        ],
+        "description": "Тип суб'єкта персональних даних (FR-23)."
+      },
+      "TeamCategory": {
+        "enum": [
+          "FirstTeam",
+          "U19",
+          "Academy"
+        ],
+        "description": "Категорія команди (розд. 7.1 ТЗ)."
+      },
+      "TransferDirection": {
+        "enum": [
+          "In",
+          "Out"
+        ],
+        "description": "Напрям трансферу."
+      },
+      "TransferKind": {
+        "enum": [
+          "Permanent",
+          "LoanIn",
+          "LoanOut"
+        ],
+        "description": "Вид трансферу."
+      },
+      "TransferStatus": {
+        "enum": [
+          "Negotiation",
+          "TermsAgreed",
+          "Signed",
+          "SubmittedForRegistration",
+          "Registered",
+          "Cancelled",
+          null
+        ]
+      },
+      "TransferWindowRequest": {
+        "required": [
+          "name",
+          "opensAt",
+          "closesAt",
+          "registrationDeadline"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Назва."
+          },
+          "opensAt": {
+            "type": "string",
+            "description": "Відкриття.",
+            "format": "date"
+          },
+          "closesAt": {
+            "type": "string",
+            "description": "Закриття.",
+            "format": "date"
+          },
+          "registrationDeadline": {
+            "type": "string",
+            "description": "Кінцевий строк реєстрації.",
+            "format": "date"
+          }
+        },
+        "description": "Тіло створення/зміни вікна."
+      },
+      "UpdateTransferRequest": {
+        "required": [
+          "counterpartyClub",
+          "fee",
+          "windowId",
+          "responsibleId",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "counterpartyClub": {
+            "type": "string",
+            "description": "Інший клуб."
+          },
+          "fee": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Сума.",
+            "format": "double"
+          },
+          "windowId": {
+            "type": "string",
+            "description": "Вікно.",
+            "format": "uuid"
+          },
+          "responsibleId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Відповідальний.",
+            "format": "uuid"
+          },
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Версія.",
+            "format": "uint32"
+          }
+        },
+        "description": "Тіло зміни трансферу."
+      },
+      "VoidRecordRequest": {
+        "required": [
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Пояснення (обов'язкове, FR-08)."
+          }
+        },
+        "description": "Тіло запиту анулювання запису."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "FootballClub.Core.Host"
+    },
+    {
+      "name": "ClearanceEndpoints"
+    },
+    {
+      "name": "LoadImportEndpoints"
+    }
+  ]
+}

@@ -1,0 +1,1807 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "FootballClub.Ticketing | v1",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5003/"
+    }
+  ],
+  "paths": {
+    "/health/live": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/me/tickets/{id}/decision": {
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/stadiums": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StadiumRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/stadiums/{id}": {
+      "patch": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StadiumRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/stadiums/{id}/sectors": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SectorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/stadiums/{id}/sectors/{sectorId}": {
+      "patch": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "sectorId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SectorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "sectorId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/stadiums/{id}/seats/import": {
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/sale-events": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSaleEventRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/sale-events/{id}": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchSaleEventRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/sale-events/{id}/prices": {
+      "put": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPricesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/sale-events/{id}/open": {
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/sale-events/{id}/pause": {
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/sale-events/{id}/close": {
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/sale-events/{id}/seat-map": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/sale-events/{id}/seat-map/{sectorCode}": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "sectorCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/sale-events/{id}/queue": {
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/queue/{token}": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/holds": {
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateHoldRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/holds/{id}": {
+      "delete": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/orders": {
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/me/orders": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/me/tickets": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/me/tickets/{id}/qr": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/me/profile": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/payments/callback/{provider}": {
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/payments/fake/{paymentRef}": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "paymentRef",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/season-ticket-products": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SeasonProductRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/season-ticket-products/{id}": {
+      "patch": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SeasonProductRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/season-tickets": {
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuySeasonTicketRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/me/season-tickets": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/entry/scan": {
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/sale-events/{id}/stats": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/fans": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/me/membership": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/me/loyalty": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/me/loyalty/redeem": {
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedeemRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/loyalty/rules": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoyaltyRulesDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/ticketing/fans/{id}/loyalty/adjust": {
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdjustRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/internal/v1/privacy/subjects/{id}/export": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/internal/v1/privacy/subjects/{id}/anonymize": {
+      "post": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnonymizeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/internal/v1/privacy/inactive-fans": {
+      "get": {
+        "tags": [
+          "FootballClub.Ticketing"
+        ],
+        "parameters": [
+          {
+            "name": "before",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdjustRequest": {
+        "required": [
+          "points",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "points": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Зміна (може бути від'ємною, не нуль).",
+            "format": "int32"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Обов'язкова причина."
+          }
+        },
+        "description": "Тіло коригування балів менеджером."
+      },
+      "AnonymizeRequest": {
+        "required": [
+          "pseudonym"
+        ],
+        "type": "object",
+        "properties": {
+          "pseudonym": {
+            "type": "string",
+            "description": "Псевдонім, яким замінюються персональні поля."
+          }
+        },
+        "description": "Тіло запиту анонімізації."
+      },
+      "BuySeasonTicketRequest": {
+        "required": [
+          "productId",
+          "seatId"
+        ],
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string",
+            "description": "Продукт.",
+            "format": "uuid"
+          },
+          "seatId": {
+            "type": "string",
+            "description": "Закріплене місце.",
+            "format": "uuid"
+          }
+        },
+        "description": "Тіло купівлі абонемента."
+      },
+      "CreateHoldRequest": {
+        "required": [
+          "saleEventId",
+          "seatIds"
+        ],
+        "type": "object",
+        "properties": {
+          "saleEventId": {
+            "type": "string",
+            "description": "Подія продажу.",
+            "format": "uuid"
+          },
+          "seatIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Місця."
+          }
+        },
+        "description": "Тіло створення утримання."
+      },
+      "CreateOrderRequest": {
+        "required": [
+          "holdId"
+        ],
+        "type": "object",
+        "properties": {
+          "holdId": {
+            "type": "string",
+            "description": "Утримання, з якого створюється замовлення.",
+            "format": "uuid"
+          }
+        },
+        "description": "Тіло створення замовлення."
+      },
+      "CreateSaleEventRequest": {
+        "required": [
+          "matchId",
+          "stadiumId",
+          "competition",
+          "opponent",
+          "kickoffAt",
+          "shelterCapacity"
+        ],
+        "type": "object",
+        "properties": {
+          "matchId": {
+            "type": "string",
+            "description": "Матч Core.",
+            "format": "uuid"
+          },
+          "stadiumId": {
+            "type": "string",
+            "description": "Стадіон.",
+            "format": "uuid"
+          },
+          "competition": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Змагання."
+          },
+          "opponent": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Суперник."
+          },
+          "kickoffAt": {
+            "type": "string",
+            "description": "Час початку.",
+            "format": "date-time"
+          },
+          "shelterCapacity": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Місткість за актом укриття (за замовчуванням — усі місця).",
+            "format": "int32"
+          }
+        },
+        "description": "Тіло створення події продажу вручну."
+      },
+      "DecisionRequest": {
+        "required": [
+          "decision"
+        ],
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "`keep` або `refund`."
+          }
+        },
+        "description": "Тіло рішення вболівальника."
+      },
+      "LoyaltyRulesDto": {
+        "required": [
+          "pointsPerMatch",
+          "uahPerPoint",
+          "silverFrom",
+          "goldFrom",
+          "memberPriorityHours"
+        ],
+        "type": "object",
+        "properties": {
+          "pointsPerMatch": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Бали за матч.",
+            "format": "int32"
+          },
+          "uahPerPoint": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Гривень на бал.",
+            "format": "int32"
+          },
+          "silverFrom": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Поріг Silver.",
+            "format": "int32"
+          },
+          "goldFrom": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Поріг Gold.",
+            "format": "int32"
+          },
+          "memberPriorityHours": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Пріоритет членів, години.",
+            "format": "int32"
+          }
+        },
+        "description": "Нові значення правил лояльності (порожні поля не змінюються)."
+      },
+      "PatchProfileRequest": {
+        "required": [
+          "language"
+        ],
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Мова: `uk` або `en`."
+          },
+          "phone": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Телефон (порожній рядок — прибрати)."
+          },
+          "marketingConsent": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Згода на маркетингові повідомлення (фіксується час зміни)."
+          }
+        },
+        "description": "Тіло зміни профілю."
+      },
+      "PatchSaleEventRequest": {
+        "required": [
+          "version",
+          "shelterCapacity",
+          "opensAt",
+          "closesAt",
+          "memberPriorityUntil",
+          "sectors"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Версія події.",
+            "format": "uint32"
+          },
+          "shelterCapacity": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Місткість за актом укриття.",
+            "format": "int32"
+          },
+          "opensAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Початок продажу.",
+            "format": "date-time"
+          },
+          "closesAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Завершення продажу.",
+            "format": "date-time"
+          },
+          "memberPriorityUntil": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Кінець пріоритету членів клубу.",
+            "format": "date-time"
+          },
+          "sectors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SaleSectorRequest"
+            },
+            "description": "Зміни відкритості секторів."
+          }
+        },
+        "description": "Тіло зміни налаштувань події продажу."
+      },
+      "PriceCategoryRequest": {
+        "required": [
+          "name",
+          "price"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Назва."
+          },
+          "price": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Ціна, UAH.",
+            "format": "double"
+          }
+        },
+        "description": "Цінова категорія в запиті."
+      },
+      "RedeemRequest": {
+        "required": [
+          "points",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "points": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Скільки балів списати (&gt; 0).",
+            "format": "int32"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Призначення."
+          }
+        },
+        "description": "Тіло списання балів."
+      },
+      "SaleSectorRequest": {
+        "required": [
+          "sectorId",
+          "isOpen"
+        ],
+        "type": "object",
+        "properties": {
+          "sectorId": {
+            "type": "string",
+            "description": "Сектор.",
+            "format": "uuid"
+          },
+          "isOpen": {
+            "type": "boolean",
+            "description": "Чи відкритий."
+          }
+        },
+        "description": "Відкриття/закриття сектора для продажу."
+      },
+      "ScanRequest": {
+        "required": [
+          "qrToken",
+          "gate"
+        ],
+        "type": "object",
+        "properties": {
+          "qrToken": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Токен із QR-коду."
+          },
+          "gate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Назва/номер входу."
+          }
+        },
+        "description": "Тіло запиту сканування."
+      },
+      "SeasonKind": {
+        "enum": [
+          "FullSeason",
+          "HalfSeason",
+          null
+        ]
+      },
+      "SeasonProductRequest": {
+        "required": [
+          "season",
+          "kind",
+          "name",
+          "price",
+          "validFrom",
+          "validTo",
+          "isActive"
+        ],
+        "type": "object",
+        "properties": {
+          "season": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Сезон."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Вид.",
+                "$ref": "#/components/schemas/SeasonKind"
+              }
+            ]
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Назва."
+          },
+          "price": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Ціна.",
+            "format": "double"
+          },
+          "validFrom": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Початок дії.",
+            "format": "date-time"
+          },
+          "validTo": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Кінець дії.",
+            "format": "date-time"
+          },
+          "isActive": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Чи доступний."
+          }
+        },
+        "description": "Тіло створення/зміни продукту абонемента."
+      },
+      "SectorPriceRequest": {
+        "required": [
+          "sectorId",
+          "category"
+        ],
+        "type": "object",
+        "properties": {
+          "sectorId": {
+            "type": "string",
+            "description": "Сектор.",
+            "format": "uuid"
+          },
+          "category": {
+            "type": "string",
+            "description": "Назва категорії."
+          }
+        },
+        "description": "Призначення категорії сектору."
+      },
+      "SectorRequest": {
+        "required": [
+          "code",
+          "name",
+          "isAwayFans"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Код."
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Назва."
+          },
+          "isAwayFans": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Сектор гостей."
+          }
+        },
+        "description": "Тіло створення/зміни сектору."
+      },
+      "SetPricesRequest": {
+        "required": [
+          "categories",
+          "sectors"
+        ],
+        "type": "object",
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PriceCategoryRequest"
+            },
+            "description": "Цінові категорії."
+          },
+          "sectors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SectorPriceRequest"
+            },
+            "description": "Призначення секторам."
+          }
+        },
+        "description": "Тіло встановлення цін події."
+      },
+      "StadiumRequest": {
+        "required": [
+          "name",
+          "city"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Назва."
+          },
+          "city": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Місто."
+          },
+          "isHome": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Чи домашній стадіон (лише один)."
+          }
+        },
+        "description": "Тіло створення/зміни стадіону."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "FootballClub.Ticketing"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "FootballClub.Analytics": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:53295;http://localhost:53296"
+    }
+  }
+}

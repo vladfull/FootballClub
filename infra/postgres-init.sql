@@ -1,0 +1,4 @@
+CREATE DATABASE identity;
+CREATE DATABASE core;
+CREATE DATABASE ticketing;
+CREATE DATABASE analytics;

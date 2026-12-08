@@ -1,0 +1,43 @@
+# CI на кожен PR. Файл має лежати в <корінь репозиторію>/.github/workflows; шляхи — відносно кореня репозиторію.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+defaults:
+  run:
+    working-directory: app
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - run: dotnet restore FootballClub.slnx
+      - run: dotnet build FootballClub.slnx --no-restore -c Release
+      - run: dotnet test FootballClub.slnx --no-build -c Release
+  frontend:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { app: [staff-web, fan-web] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --no-audit --no-fund
+        working-directory: web/${{ matrix.app }}
+      - run: npm run lint
+        working-directory: web/${{ matrix.app }}
+      - run: npm test
+        working-directory: web/${{ matrix.app }}
+      - run: npm run check:i18n
+        working-directory: web/${{ matrix.app }}
+      - run: npm run build
+        working-directory: web/${{ matrix.app }}
+  docker:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build

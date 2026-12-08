@@ -1,0 +1,4 @@
+.totp/
+node_modules/
+screenshots/
+test-results/

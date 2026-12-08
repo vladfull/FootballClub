@@ -1,0 +1,77 @@
+# Розгортання: образи в GHCR → staging → smoke-тести → ручне підтвердження → продакшн.
+# НЕ ЗАПУСКАЛОСЯ: потрібні репозиторій GitHub, підписка Azure і налаштування з infra/azure/README.md.
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: { group: deploy, cancel-in-progress: false }
+permissions: { contents: read, packages: write, id-token: write }
+env:
+  REGISTRY: ghcr.io
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        include:
+          - { name: identity, dockerfile: src/Identity/FootballClub.Identity/Dockerfile }
+          - { name: core, dockerfile: src/Core/FootballClub.Core.Host/Dockerfile }
+          - { name: ticketing, dockerfile: src/Ticketing/FootballClub.Ticketing/Dockerfile }
+          - { name: analytics, dockerfile: src/Analytics/FootballClub.Analytics/Dockerfile }
+          - { name: gateway, dockerfile: src/Gateway/FootballClub.Gateway/Dockerfile }
+    steps:
+      - uses: actions/checkout@v4
+      - id: repo
+        run: echo "prefix=${REGISTRY}/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: docker/build-push-action@v6
+        with:
+          context: app
+          file: ${{ matrix.dockerfile }}
+          push: true
+          tags: ${{ steps.repo.outputs.prefix }}/${{ matrix.name }}:${{ github.sha }}
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+
+  # адреса API вшивається у фронтенд під час збирання, тому образи окремі для кожного середовища
+  web-images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        app: [staff-web, fan-web]
+        target: [staging, production]
+    environment: ${{ matrix.target }}-build
+    steps:
+      - uses: actions/checkout@v4
+      - id: repo
+        run: echo "prefix=${REGISTRY}/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: docker/build-push-action@v6
+        with:
+          context: web
+          file: web/${{ matrix.app }}/Dockerfile
+          push: true
+          build-args: |
+            VITE_AUTHORITY=${{ vars.GATEWAY_URL }}
+            VITE_API_BASE=${{ vars.GATEWAY_URL }}
+          tags: ${{ steps.repo.outputs.prefix }}/${{ matrix.app }}:${{ github.sha }}-${{ matrix.target }}
+
+  staging:
+    needs: [images, web-images]
+    uses: ./.github/workflows/deploy-environment.yml
+    with: { target: staging, environment_name: staging }
+    secrets: inherit
+
+  production:
+    needs: staging
+    # середовище production має правило «Required reviewers» — це і є ручне підтвердження
+    uses: ./.github/workflows/deploy-environment.yml
+    with: { target: production, environment_name: prod }
+    secrets: inherit

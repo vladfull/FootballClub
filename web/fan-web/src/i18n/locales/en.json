@@ -1,0 +1,134 @@
+{
+  "app": {
+    "title": "Fan portal"
+  },
+  "auth": {
+    "login": "Sign in",
+    "loginOrRegister": "Sign in / Register",
+    "logout": "Sign out",
+    "signingIn": "Signing in…",
+    "error": "Sign-in error",
+    "signingOut": "Signing out…"
+  },
+  "common": {
+    "loading": "Loading…",
+    "language": "Language",
+    "error": "Something went wrong",
+    "save": "Save"
+  },
+  "nav": {
+    "matches": "Matches",
+    "tickets": "My tickets",
+    "seasons": "Season tickets",
+    "profile": "Profile",
+    "membership": "Membership & points"
+  },
+  "status": {
+    "Draft": "Draft",
+    "Open": "On sale",
+    "Paused": "Sale paused",
+    "Closed": "Sale closed",
+    "Postponed": "Match postponed",
+    "Cancelled": "Match cancelled"
+  },
+  "matches": {
+    "title": "Matches",
+    "empty": "No matches on sale yet",
+    "from": "from {{price}} ₴"
+  },
+  "match": {
+    "enterQueue": "Join the queue",
+    "notOpen": "Sale is not available now",
+    "sectors": "Sectors",
+    "away": "away fans",
+    "available": "{{n}} of {{total}} free",
+    "closed": "closed",
+    "postponedTo": "New date: {{date}}"
+  },
+  "queue": {
+    "title": "Queue",
+    "position": "Your position: {{n}}",
+    "hint": "Keep this page open: it refreshes every 5 seconds."
+  },
+  "seats": {
+    "title": "Stadium map",
+    "chooseSector": "Choose a sector and seats",
+    "row": "row",
+    "seat": "seat",
+    "reserve": "Reserve ({{n}})",
+    "holdTimer": "Seats held for {{m}}:{{s}}",
+    "total": "Total: {{total}} ₴",
+    "pay": "Proceed to payment",
+    "release": "Cancel",
+    "holdExpired": "Hold expired"
+  },
+  "order": {
+    "title": "Order",
+    "seats": "seats: {{n}}",
+    "payNow": "Pay now",
+    "toTickets": "Go to my tickets",
+    "status": {
+      "PendingPayment": "Awaiting payment",
+      "Paid": "Paid",
+      "Expired": "Expired",
+      "Cancelled": "Cancelled",
+      "Refunded": "Refunded",
+      "PartiallyRefunded": "Partially refunded"
+    }
+  },
+  "tickets": {
+    "title": "My tickets",
+    "empty": "You have no tickets yet",
+    "postponed": "Match moved to {{date}}. Keep the ticket or get a refund.",
+    "keep": "Keep ticket",
+    "refund": "Refund",
+    "status": {
+      "Active": "Valid",
+      "Used": "Used",
+      "PendingDecision": "Awaiting your decision",
+      "Exchanged": "Exchanged",
+      "Refunded": "Refunded",
+      "Cancelled": "Cancelled"
+    }
+  },
+  "seasons": {
+    "title": "Season tickets",
+    "seatId": "Seat id",
+    "buy": "Buy",
+    "mine": "My season tickets"
+  },
+  "profile": {
+    "title": "Profile",
+    "language": "Language",
+    "phone": "Phone",
+    "saved": "Saved",
+    "marketing": "I agree to receive the club's marketing messages (can be withdrawn at any time)",
+    "consentChanged": "changed {{date}}"
+  },
+  "membership": {
+    "title": "Membership & points",
+    "intro": "Joining the club is free. Members earn points for purchases and match attendance and join the sale queue {{hours}} h earlier.",
+    "join": "Join the club",
+    "leave": "Leave the club",
+    "leaveConfirm": "Leave the club? Your points history is kept but no new points are earned.",
+    "tier": "Tier",
+    "balance": "Points balance",
+    "earned": "Earned all-time: {{n}}",
+    "progress": "Progress to the next tier",
+    "toNext": "{{n}} points to “{{tier}}”",
+    "priority": "Queue priority: you enter {{hours}} h before everyone else.",
+    "history": "Points history",
+    "empty": "No points yet: you earn them for purchases (1 point per 10 UAH) and for attending matches.",
+    "tiers": {
+      "Member": "Member",
+      "Silver": "Silver",
+      "Gold": "Gold"
+    },
+    "kinds": {
+      "Purchase": "Purchase",
+      "Attendance": "Match attendance",
+      "Redemption": "Redemption",
+      "Adjustment": "Adjustment"
+    }
+  }
+}

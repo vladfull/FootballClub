@@ -1,0 +1,70 @@
+<Solution>
+  <Folder Name="/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/FootballClub.BuildingBlocks.Domain/FootballClub.BuildingBlocks.Domain.csproj" />
+    <Project Path="src/BuildingBlocks/FootballClub.BuildingBlocks.Web/FootballClub.BuildingBlocks.Web.csproj" />
+    <Project Path="src/BuildingBlocks/FootballClub.BuildingBlocks.Messaging/FootballClub.BuildingBlocks.Messaging.csproj" />
+    <Project Path="src/BuildingBlocks/FootballClub.BuildingBlocks.Persistence/FootballClub.BuildingBlocks.Persistence.csproj" />
+    <Project Path="src/BuildingBlocks/FootballClub.BuildingBlocks.Storage/FootballClub.BuildingBlocks.Storage.csproj" />
+  </Folder>
+  <Folder Name="/Gateway/">
+    <Project Path="src/Gateway/FootballClub.Gateway/FootballClub.Gateway.csproj" />
+  </Folder>
+  <Folder Name="/Identity/">
+    <Project Path="src/Identity/FootballClub.Identity/FootballClub.Identity.csproj" />
+  </Folder>
+  <Folder Name="/Core/">
+    <Project Path="src/Core/FootballClub.Core.Host/FootballClub.Core.Host.csproj" />
+  </Folder>
+  <Folder Name="/Core/Modules/Team/">
+    <Project Path="src/Core/Modules/Team/Contracts/FootballClub.Core.Modules.Team.Contracts.csproj" />
+    <Project Path="src/Core/Modules/Team/Module/FootballClub.Core.Modules.Team.csproj" />
+  </Folder>
+  <Folder Name="/Core/Modules/Training/">
+    <Project Path="src/Core/Modules/Training/Contracts/FootballClub.Core.Modules.Training.Contracts.csproj" />
+    <Project Path="src/Core/Modules/Training/Module/FootballClub.Core.Modules.Training.csproj" />
+  </Folder>
+  <Folder Name="/Core/Modules/Medical/">
+    <Project Path="src/Core/Modules/Medical/Contracts/FootballClub.Core.Modules.Medical.Contracts.csproj" />
+    <Project Path="src/Core/Modules/Medical/Module/FootballClub.Core.Modules.Medical.csproj" />
+  </Folder>
+  <Folder Name="/Core/Modules/Scouting/">
+    <Project Path="src/Core/Modules/Scouting/Contracts/FootballClub.Core.Modules.Scouting.Contracts.csproj" />
+    <Project Path="src/Core/Modules/Scouting/Module/FootballClub.Core.Modules.Scouting.csproj" />
+  </Folder>
+  <Folder Name="/Core/Modules/Contracts/">
+    <Project Path="src/Core/Modules/Contracts/Contracts/FootballClub.Core.Modules.Contracts.Contracts.csproj" />
+    <Project Path="src/Core/Modules/Contracts/Module/FootballClub.Core.Modules.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/Core/Modules/Finance/">
+    <Project Path="src/Core/Modules/Finance/Contracts/FootballClub.Core.Modules.Finance.Contracts.csproj" />
+    <Project Path="src/Core/Modules/Finance/Module/FootballClub.Core.Modules.Finance.csproj" />
+  </Folder>
+  <Folder Name="/Core/Modules/Audit/">
+    <Project Path="src/Core/Modules/Audit/Contracts/FootballClub.Core.Modules.Audit.Contracts.csproj" />
+    <Project Path="src/Core/Modules/Audit/Module/FootballClub.Core.Modules.Audit.csproj" />
+  </Folder>
+  <Folder Name="/Core/Modules/Privacy/">
+    <Project Path="src/Core/Modules/Privacy/Contracts/FootballClub.Core.Modules.Privacy.Contracts.csproj" />
+    <Project Path="src/Core/Modules/Privacy/Module/FootballClub.Core.Modules.Privacy.csproj" />
+  </Folder>
+  <Folder Name="/Core/Modules/Notifications/">
+    <Project Path="src/Core/Modules/Notifications/Contracts/FootballClub.Core.Modules.Notifications.Contracts.csproj" />
+    <Project Path="src/Core/Modules/Notifications/Module/FootballClub.Core.Modules.Notifications.csproj" />
+  </Folder>
+  <Folder Name="/Ticketing/">
+    <Project Path="src/Ticketing/FootballClub.Ticketing/FootballClub.Ticketing.csproj" />
+  </Folder>
+  <Folder Name="/Analytics/">
+    <Project Path="src/Analytics/FootballClub.Analytics/FootballClub.Analytics.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/Architecture.Tests/FootballClub.Architecture.Tests.csproj" />
+    <Project Path="tests/Ticketing.IntegrationTests/FootballClub.Ticketing.IntegrationTests.csproj" />
+    <Project Path="tests/Analytics.IntegrationTests/FootballClub.Analytics.IntegrationTests.csproj" />
+    <Project Path="tests/Core.IntegrationTests/FootballClub.Core.IntegrationTests.csproj" />
+    <Project Path="tests/Identity.IntegrationTests/FootballClub.Identity.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/Shared/">
+    <Project Path="src/Shared/FootballClub.IntegrationEvents/FootballClub.IntegrationEvents.csproj" />
+  </Folder>
+</Solution>

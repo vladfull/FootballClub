@@ -1,0 +1,197 @@
+name: footballclub
+services:
+  postgres:
+    image: postgres:17
+    # 2 екземпляри Ticketing + решта сервісів: стандартні 100 з'єднань вичерпуються під навантаженням (ticket-rush)
+    command: postgres -c max_connections=400
+    environment: { POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres }
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data", "./infra/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 5s, retries: 10 }
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+  rabbitmq:
+    image: rabbitmq:4-management
+    ports: ["5672:5672", "15672:15672"]
+  minio:
+    # quay.io/minio/minio анонімно недоступний (401), minio/minio відсутній на Docker Hub — див. ADR-0010
+    image: bitnamilegacy/minio:latest
+    environment: { MINIO_ROOT_USER: minio, MINIO_ROOT_PASSWORD: minio12345, MINIO_DEFAULT_BUCKETS: football-club }
+    ports: ["9000:9000", "9001:9001"]
+  mailpit:
+    image: axllent/mailpit
+    ports: ["1025:1025", "8025:8025"]
+  identity:
+    build: { context: ., dockerfile: src/Identity/FootballClub.Identity/Dockerfile }
+    depends_on: { postgres: { condition: service_healthy } }
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_ENDPOINT:-}
+      ConnectionStrings__Identity: Host=postgres;Database=identity;Username=postgres;Password=postgres
+      Smtp__Host: mailpit
+      Smtp__Port: "1025"
+      Ui__DefaultReturn: http://localhost:5173
+      # окремі користувачі e2e-тестів: SEED_E2E=true docker compose up -d identity
+      Seed__E2E: ${SEED_E2E:-false}
+    ports: ["5001:8080"]
+  core:
+    stop_grace_period: 30s
+    build: { context: ., dockerfile: src/Core/FootballClub.Core.Host/Dockerfile }
+    depends_on: { postgres: { condition: service_healthy }, rabbitmq: { condition: service_started }, redis: { condition: service_started }, minio: { condition: service_started }, mailpit: { condition: service_started } }
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_ENDPOINT:-}
+      Redis__ConnectionString: redis:6379
+      Smtp__Host: mailpit
+      Smtp__Port: "1025"
+      Reminders__IntervalMinutes: "60"
+      Storage__Endpoint: http://minio:9000
+      Storage__PublicEndpoint: http://localhost:9000
+      Storage__AccessKey: minio
+      Storage__SecretKey: minio12345
+      Storage__Bucket: football-club
+      ConnectionStrings__Core: Host=postgres;Database=core;Username=postgres;Password=postgres
+      Seed__Demo: "true"
+      Shutdown__DrainSeconds: "8"
+      # Лише для локальної розробки: у продакшні ключ береться з Key Vault; ротація — додати новий ключ і змінити ActiveKeyId
+      Encryption__ActiveKeyId: dev1
+      Encryption__Keys__dev1: "u/IKS5ag9SnwOsSNNEURegkOvp5F47d4JZAcr9Fv9qw="
+      RabbitMq__Uri: amqp://guest:guest@rabbitmq:5672
+      Auth__Authority: http://identity:8080
+      Auth__Issuer: http://localhost:5000/
+    ports: ["5002:8080"]
+  # другий екземпляр Core: міграції й демо-дані виконує перший
+  core2:
+    stop_grace_period: 30s
+    build: { context: ., dockerfile: src/Core/FootballClub.Core.Host/Dockerfile }
+    depends_on: { core: { condition: service_started }, postgres: { condition: service_healthy }, rabbitmq: { condition: service_started }, redis: { condition: service_started }, minio: { condition: service_started }, mailpit: { condition: service_started } }
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_ENDPOINT:-}
+      Redis__ConnectionString: redis:6379
+      Smtp__Host: mailpit
+      Smtp__Port: "1025"
+      Reminders__IntervalMinutes: "60"
+      Storage__Endpoint: http://minio:9000
+      Storage__PublicEndpoint: http://localhost:9000
+      Storage__AccessKey: minio
+      Storage__SecretKey: minio12345
+      Storage__Bucket: football-club
+      ConnectionStrings__Core: Host=postgres;Database=core;Username=postgres;Password=postgres
+      Seed__Demo: "false"
+      Shutdown__DrainSeconds: "8"
+      # Лише для локальної розробки: у продакшні ключ береться з Key Vault; ротація — додати новий ключ і змінити ActiveKeyId
+      Encryption__ActiveKeyId: dev1
+      Encryption__Keys__dev1: "u/IKS5ag9SnwOsSNNEURegkOvp5F47d4JZAcr9Fv9qw="
+      RabbitMq__Uri: amqp://guest:guest@rabbitmq:5672
+      Auth__Authority: http://identity:8080
+      Auth__Issuer: http://localhost:5000/
+    ports: ["5012:8080"]
+  ticketing:
+    stop_grace_period: 30s
+    build: { context: ., dockerfile: src/Ticketing/FootballClub.Ticketing/Dockerfile }
+    depends_on: { postgres: { condition: service_healthy }, rabbitmq: { condition: service_started }, redis: { condition: service_started }, mailpit: { condition: service_started } }
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_ENDPOINT:-}
+      ConnectionStrings__Ticketing: Host=postgres;Database=ticketing;Username=postgres;Password=postgres;Maximum Pool Size=60
+      Ticketing__AutoOpenNewSaleEvents: "true"
+      Shutdown__DrainSeconds: "8"
+      Redis__ConnectionString: redis:6379
+      Smtp__Host: mailpit
+      Smtp__Port: "1025"
+      Payments__PublicBaseUrl: http://localhost:5000
+      FanWeb__BaseUrl: http://localhost:5174
+      RabbitMq__Uri: amqp://guest:guest@rabbitmq:5672
+      Auth__Authority: http://identity:8080
+      Auth__Issuer: http://localhost:5000/
+    ports: ["5003:8080"]
+  ticketing2:
+    stop_grace_period: 30s
+    # другий екземпляр Ticketing: стан лише в PostgreSQL/Redis, демо-дані створює перший
+
+    build: { context: ., dockerfile: src/Ticketing/FootballClub.Ticketing/Dockerfile }
+    depends_on: { ticketing: { condition: service_started }, postgres: { condition: service_healthy }, rabbitmq: { condition: service_started }, redis: { condition: service_started }, mailpit: { condition: service_started } }
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_ENDPOINT:-}
+      ConnectionStrings__Ticketing: Host=postgres;Database=ticketing;Username=postgres;Password=postgres;Maximum Pool Size=60
+      Ticketing__AutoOpenNewSaleEvents: "true"
+      Shutdown__DrainSeconds: "8"
+      Ticketing__SeedDemo: "false"
+      Redis__ConnectionString: redis:6379
+      Smtp__Host: mailpit
+      Smtp__Port: "1025"
+      Payments__PublicBaseUrl: http://localhost:5000
+      FanWeb__BaseUrl: http://localhost:5174
+      RabbitMq__Uri: amqp://guest:guest@rabbitmq:5672
+      Auth__Authority: http://identity:8080
+      Auth__Issuer: http://localhost:5000/
+    ports: ["5013:8080"]
+  analytics:
+    build: { context: ., dockerfile: src/Analytics/FootballClub.Analytics/Dockerfile }
+    depends_on: { postgres: { condition: service_healthy }, rabbitmq: { condition: service_started } }
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_ENDPOINT:-}
+      ConnectionStrings__Analytics: Host=postgres;Database=analytics;Username=postgres;Password=postgres
+      RabbitMq__Uri: amqp://guest:guest@rabbitmq:5672
+      Auth__Authority: http://identity:8080
+      Auth__Issuer: http://localhost:5000/
+    ports: ["5004:8080"]
+  gateway:
+    build: { context: ., dockerfile: src/Gateway/FootballClub.Gateway/Dockerfile }
+    depends_on: [identity, core, core2, ticketing, ticketing2, analytics]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_ENDPOINT:-}
+      Auth__Issuer: http://localhost:5000/
+      # для навантажувального тесту ticket-rush зі спільної IP-адреси ліміти можна підняти: RATE_DEFAULT=100000 docker compose up -d gateway
+      RateLimiting__DefaultPerMinute: ${RATE_DEFAULT:-600}
+      RateLimiting__TicketingPerMinute: ${RATE_TICKETING:-6000}
+    ports: ["5000:8080"]
+  staff-web:
+    build: { context: web, dockerfile: staff-web/Dockerfile }
+    ports: ["5173:80"]
+  fan-web:
+    build: { context: web, dockerfile: fan-web/Dockerfile }
+    ports: ["5174:80"]
+  # Спостережуваність: OTEL_ENDPOINT=http://otel-collector:4317 docker compose --profile observability up -d
+  prometheus:
+    profiles: [observability]
+    image: prom/prometheus:v3.5.0
+    volumes: ["./infra/observability/prometheus:/etc/prometheus:ro"]
+    ports: ["9090:9090"]
+  loki:
+    profiles: [observability]
+    image: grafana/loki:3.5.5
+    command: -config.file=/etc/loki/loki.yml
+    volumes: ["./infra/observability/loki.yml:/etc/loki/loki.yml:ro"]
+    ports: ["3100:3100"]
+  tempo:
+    profiles: [observability]
+    image: grafana/tempo:2.8.2
+    command: -config.file=/etc/tempo.yml
+    volumes: ["./infra/observability/tempo.yml:/etc/tempo.yml:ro"]
+  otel-collector:
+    profiles: [observability]
+    image: otel/opentelemetry-collector-contrib:0.135.0
+    command: --config=/etc/otel.yml
+    volumes: ["./infra/observability/otel-collector.yml:/etc/otel.yml:ro"]
+    depends_on: [loki, tempo]
+  grafana:
+    profiles: [observability]
+    image: grafana/grafana:12.1.1
+    environment: { GF_AUTH_ANONYMOUS_ENABLED: "true", GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer }
+    volumes: ["./infra/observability/grafana/provisioning:/etc/grafana/provisioning:ro", "./infra/observability/grafana/dashboards:/var/lib/grafana/dashboards:ro"]
+    ports: ["3000:3000"]
+volumes:
+  pgdata:

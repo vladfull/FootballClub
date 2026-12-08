@@ -1,0 +1,3 @@
+apiVersion: 1
+providers:
+  - { name: football-club, folder: "Футбольний клуб", type: file, options: { path: /var/lib/grafana/dashboards } }

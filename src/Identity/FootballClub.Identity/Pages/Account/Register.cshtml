@@ -1,0 +1,11 @@
+@page
+@model FootballClub.Identity.Pages.Account.RegisterModel
+<h2>Реєстрація вболівальника</h2>
+@if (Model.Error is not null) { <p class="err">@Model.Error</p> }
+<form method="post">
+  <input name="Input.Email" type="email" placeholder="Email" autocomplete="email" />
+  <input name="Input.Password" type="password" placeholder="Пароль (від 12 символів)" autocomplete="new-password" />
+  <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl" />
+  <button type="submit">Зареєструватися</button>
+</form>
+<p><a href="/Account/Login?ReturnUrl=@Uri.EscapeDataString(Model.ReturnUrl ?? "")">Уже є обліковий запис? Увійти</a></p>

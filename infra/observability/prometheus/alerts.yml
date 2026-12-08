@@ -1,0 +1,39 @@
+# Алерти. Перевірка: promtool check rules / promtool test rules.
+groups:
+  - name: availability
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations: { summary: "Сервіс {{ $labels.job }} ({{ $labels.instance }}) недоступний понад 1 хв" }
+  - name: messaging
+    rules:
+      - alert: OutboxBacklog
+        expr: max by (job, instance) (outbox_pending) > 1000
+        for: 1m
+        labels: { severity: warning }
+        annotations: { summary: "Неопублікованих подій у {{ $labels.job }} понад 1000" }
+      - alert: OutboxFailed
+        expr: sum by (job) (increase(outbox_failed_total[5m])) > 0
+        labels: { severity: warning }
+        annotations: { summary: "{{ $labels.job }}: повідомлення вичерпали спроби публікації" }
+  - name: latency
+    rules:
+      - alert: CabinetLatencyP95
+        expr: histogram_quantile(0.95, sum by (le, job) (rate(http_server_request_duration_seconds_bucket{job=~"core|ticketing|identity", http_route!~".*(analytics|export|health|metrics|hubs).*"}[5m]))) > 1
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "p95 кабінету в {{ $labels.job }} понад 1 с (NFR-04)" }
+      - alert: ReportLatencyP95
+        expr: histogram_quantile(0.95, sum by (le, job) (rate(http_server_request_duration_seconds_bucket{http_route=~".*(analytics|export).*"}[5m]))) > 5
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "p95 звітів у {{ $labels.job }} понад 5 с (NFR-04)" }
+  - name: payments
+    rules:
+      - alert: PaymentErrorRate
+        expr: sum(rate(payments_total{result!="success"}[5m])) / sum(rate(payments_total[5m])) > 0.05
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: "Помилки оплати понад 5 % за 5 хв" }

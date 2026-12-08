@@ -1,0 +1,9 @@
+@page
+@model FootballClub.Identity.Pages.Account.LoginWith2faModel
+<h2>Код автентифікатора</h2>
+@if (Model.Error is not null) { <p class="err">@Model.Error</p> }
+<form method="post">
+  <input name="Code" inputmode="numeric" placeholder="6-значний код" autocomplete="one-time-code" />
+  <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl" />
+  <button type="submit">Підтвердити</button>
+</form>

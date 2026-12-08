@@ -1,0 +1,16 @@
+@page
+@model FootballClub.Identity.Pages.Account.Setup2faModel
+<h2>Налаштування TOTP</h2>
+<p>Додайте в застосунок-автентифікатор ключ: <b>@Model.Key</b></p>
+<p style="word-break:break-all">@Model.Uri</p>
+@if (Model.Error is not null) { <p class="err">@Model.Error</p> }
+@if (Model.Recovery is not null) {
+  <p><b>TOTP увімкнено.</b> Збережіть коди відновлення — кожен діє один раз і показується лише зараз:</p>
+  <pre>@(string.Join(Environment.NewLine, Model.Recovery))</pre>
+  <p><a href="@Url.Page("Login", new { ReturnUrl = Model.ReturnUrl })">Продовжити: увійти з кодом із застосунку</a></p> }
+else {
+<form method="post">
+  <input name="Code" inputmode="numeric" placeholder="Код з застосунку" />
+  <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl" />
+  <button type="submit">Увімкнути</button>
+</form> }

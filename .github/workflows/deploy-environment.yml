@@ -1,0 +1,34 @@
+# Розгортання одного середовища (викликається з deploy.yml).
+name: deploy-environment
+on:
+  workflow_call:
+    inputs:
+      target: { type: string, required: true }
+      environment_name: { type: string, required: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: ${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with: # OIDC-федерація, без секрету клієнта
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Тег веб-образів середовища
+        run: |
+          prefix="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "PREFIX=$prefix" >> "$GITHUB_ENV"
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          for app in staff-web fan-web; do
+            docker buildx imagetools create -t "$prefix/$app:${GITHUB_SHA}" "$prefix/$app:${GITHUB_SHA}-${{ inputs.target }}"
+          done
+      - name: Bicep
+        run: |
+          az deployment group create --resource-group "${{ vars.RESOURCE_GROUP }}" --template-file infra/azure/main.bicep \
+            --parameters environmentName=${{ inputs.environment_name }} deployApps=true imagePrefix="$PREFIX" imageTag="$GITHUB_SHA" \
+              ghcrUser="${{ vars.GHCR_USER }}" smtpHost="${{ vars.SMTP_HOST }}" postgresAdminPassword="${{ secrets.POSTGRES_ADMIN_PASSWORD }}"
+      - name: Smoke-тести
+        run: bash tools/smoke.sh "${{ vars.GATEWAY_URL }}" "${{ vars.STAFF_URL }}" "${{ vars.FAN_URL }}"
